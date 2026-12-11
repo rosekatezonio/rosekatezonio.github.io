@@ -475,32 +475,50 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 .player-cd-sm::before { inset: -6px; }
 .player-cd-sm .cd-label { inset: 28%; border-width: 2px; }
 
-/* Hero reflow: identity column + index rail (container-based, so it respects the sidebar width) */
-.hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
-.hero-rail-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
-.hero-quest-label { font-size: 1rem; }
-@media (min-width: 640px) {
-  .hero-split { gap: 5rem; }
-  .hero-rail-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
-  .hero-quest-label { font-size: 1.75rem; }
+/* Hero: album sleeve + vinyl */
+.hero-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+@container (min-width: 56rem) {
+  .hero-stage { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 4.5rem; }
 }
-.hero-rail-item { border-bottom-width: 0; }
-@container (min-width: 60rem) {
-  .hero-frame { --rail: 21rem; --split-gap: 4rem; }
-  .hero-split { grid-template-columns: minmax(0, 1fr) var(--rail); column-gap: var(--split-gap); row-gap: 0; }
-  .hero-rail { display: flex; flex-direction: column; justify-content: flex-end; }
-  .hero-rail-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .hero-rail-item { padding: 1rem 0; border-bottom-width: 1px; }
-  .hero-rail-item:last-child { border-bottom-width: 0; padding-bottom: 0; }
-  .hero-rail-item .hero-rail-arrow { top: 1.4rem; }
-  .hero-quest-grid { display: flex; justify-content: space-between; gap: 1rem; }
-  .hero-quest-label { font-size: 1rem; white-space: nowrap; }
-  .hero-overlap { margin-top: calc(var(--giant) * -0.04); }
+.hero-art { position: relative; width: min(100%, 40rem, 80svh); aspect-ratio: 1.43 / 1; }
+.hero-sleeve {
+  position: absolute; z-index: 1; left: 0; top: 0; width: 70%; aspect-ratio: 1 / 1;
+  container-type: inline-size; display: flex; flex-direction: column; padding: 1.25rem;
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.55);
 }
-@supports (width: 1cqw) {
-  @container (min-width: 60rem) {
-    .hero-frame { --giant: calc((min(100cqw, 72rem) - var(--hp) * 2 - var(--rail) - var(--split-gap)) / 3.056); }
-  }
+.hero-sleeve {
+  background-image:
+    radial-gradient(ellipse at 50% 44%, color-mix(in srgb, rgb(var(--accent-400)) 9%, transparent), transparent 62%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.035), transparent 45%);
 }
-
+.hero-sleeve::before { content: ""; position: absolute; inset: 0.5rem; border: 1px solid currentColor; opacity: 0.08; pointer-events: none; }
+.hero-sleeve-meta { font-size: clamp(8px, 2.7cqw, 11px); letter-spacing: 0.14em; }
+@container (max-width: 22rem) { .hero-sleeve-meta .hero-rule { display: none; } }
+.hero-sleeve-giant { font-size: calc(100cqw * 0.3); line-height: 0.8; text-align: center; }
+.hero-sleeve-name { display: block; font-size: max(calc(100cqw * 0.088), 1.25rem); }
+.hero-vinyl {
+  position: absolute; z-index: 0; left: 28%; top: 50%; width: 72%; aspect-ratio: 1 / 1; transform: translateY(-50%);
+  border-radius: 50%; overflow: hidden;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+  background:
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.12) 14%, transparent 22% 58%, rgba(255,255,255,.09) 66%, transparent 74%),
+    repeating-radial-gradient(circle, #17171a 0 2px, #0c0c0e 2px 4px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 50px -22px rgba(0, 0, 0, 0.7);
+}
+.hero-art:hover .hero-vinyl, .hero-vinyl[data-playing="true"] { transform: translate(4%, -50%); }
+.hero-vinyl-spin { position: absolute; inset: 0; display: block; animation: vinyl-spin 7s linear infinite; animation-play-state: paused; }
+.hero-vinyl[data-playing="true"] .hero-vinyl-spin { animation-play-state: running; }
+.hero-vinyl-spin::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 20%, rgba(255,255,255,.1) 25%, transparent 30% 70%, rgba(255,255,255,.08) 75%, transparent 80%); }
+.hero-vinyl-label { position: absolute; inset: 36%; border-radius: 50%; background: radial-gradient(circle, #0b0b0c 0 9%, rgb(var(--accent-400)) 10% 76%, rgba(0, 0, 0, 0.4) 77% 80%, rgb(var(--accent-400)) 81%); }
+@keyframes vinyl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-vinyl-spin { animation: none; } .hero-vinyl { transition: none; } }
 .font-prose { font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.005em; text-wrap: pretty; }
+
+/* Light theme: keep the sleeve wordmark crisp instead of fading out */
+.theme-light .hero-sleeve .hero-giant {
+  -webkit-text-stroke-width: 0.02em;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, currentColor 18%, transparent), color-mix(in srgb, currentColor 6%, transparent));
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+.theme-light .hero-sleeve { background-image: linear-gradient(165deg, rgba(0, 0, 0, 0.02), transparent 45%); }

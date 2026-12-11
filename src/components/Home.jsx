@@ -1,4 +1,4 @@
-import { EqMeter, WaveDivider } from "./CDPlayer.jsx";
+import { EqMeter, WaveDivider, usePlayer } from "./CDPlayer.jsx";
 import React, { useState } from "react";
 import { PortfolioImage, img } from "../images.jsx";
 import { Reveal, SectionHeading, SectionLabel, ViewMore, headline } from "./ui.jsx";
@@ -84,6 +84,8 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
 
 
 export function HeroSection({ t, isDark, onContact, openResumes, onOpenAbout }) {
+  const player = usePlayer();
+  const playing = !!(player && player.playing);
   const [photoHover, setPhotoHover] = useState(false);
   const [photoOverride, setPhotoOverride] = useState(null);
   const photoColor = photoOverride ? photoOverride === "color" : photoHover;
@@ -95,123 +97,134 @@ export function HeroSection({ t, isDark, onContact, openResumes, onOpenAbout }) 
     { big: "GitHub", label: "See my code", href: PROFILE.github, external: true },
   ];
   return (
-    <section id="hero" className="relative pt-16 lg:pt-0 overflow-hidden flex items-center lg:min-h-[92vh]">
-      <div className="hero-cq w-full">
-        <div className="hero-frame">
+    <section id="hero" className="relative flex overflow-hidden pt-16 lg:min-h-[100svh] lg:pt-0">
+      <div className="hero-cq flex w-full">
+        <div className="hero-frame flex w-full">
           <h1 className="sr-only">Rose Kate Zonio, {PROFILE.role}</h1>
 
-          <div className="mx-auto w-full max-w-6xl px-5 py-5 sm:px-8 md:py-12 lg:py-[min(8vh,5.5rem)]">
-            <div className="hero-split">
-              {/* Identity: who, then what, then where to go next */}
+          <div className="mx-auto flex w-full max-w-6xl flex-col px-5 pb-8 pt-6 sm:px-8 lg:pb-10 lg:pt-[min(4vh,3rem)]">
+            <div className="hero-stage my-auto py-8 sm:py-10 lg:py-6">
+              {/* Album sleeve with the record peeking out; the record spins while music plays */}
+              <Reveal delay={60}>
+                <div className="hero-art">
+                  <div className="hero-vinyl" data-playing={playing ? "true" : "false"} aria-hidden="true">
+                    <span className="hero-vinyl-spin">
+                      <span className="hero-vinyl-label" />
+                    </span>
+                  </div>
+
+                  <div className={`hero-sleeve border ${t.border} ${isDark ? "bg-neutral-900" : "bg-white"}`}>
+                    <p className="hero-sleeve-meta flex items-center justify-between gap-3 font-mono font-semibold uppercase">
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span aria-hidden="true" className="hero-rule h-px w-6 shrink-0 bg-accent-400 sm:w-9" />
+                        <span className={`truncate ${t.textMuted}`}>Side A / 001</span>
+                      </span>
+                      <span className={`text-right ${t.textMuted}`}>{PROFILE.location}</span>
+                    </p>
+
+                    <div className="grid flex-1 place-items-center" aria-hidden="true">
+                      <span className="hero-line hero-sleeve-giant">
+                        <span className={`hero-giant font-display font-bold uppercase ${t.accent}`} style={{ "--d": "120ms" }}>Zonio</span>
+                      </span>
+                    </div>
+
+                    <div aria-hidden="true">
+                      <span className="hero-line">
+                        <span className={`hero-sleeve-name font-display font-bold uppercase leading-none tracking-[-0.03em] ${t.text}`} style={{ "--d": "60ms" }}>Rose Kate</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* Liner notes: role, tagline, actions */}
               <div className="min-w-0">
-                <Reveal delay={60}>
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px]">
-                    <span aria-hidden="true" className="hero-rule h-px w-10 bg-accent-400 sm:w-14" />
-                    <span className={t.textMuted}>Side A / 001 <span className="mx-1.5">·</span> {PROFILE.location}</span>
+                <Reveal delay={200}>
+                  <p className={`font-display text-2xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-3xl lg:text-4xl ${t.text}`}>
+                    {PROFILE.role.split(" · ").map((part, i) => (
+                      <span key={part} className={`block ${i > 0 ? t.accent : ""}`}>{part}</span>
+                    ))}
+                  </p>
+                  <p className={`mt-4 max-w-md text-base leading-relaxed sm:text-lg ${t.textMuted}`}>
+                    I build web experiences, configure networks, and explore practical cybersecurity solutions.
                   </p>
                 </Reveal>
 
-                <div className="mt-6" aria-hidden="true">
-                  <span className="hero-line">
-                    <span className={`hero-name-big font-display font-bold uppercase leading-none tracking-[-0.03em] ${t.text}`} style={{ "--d": "60ms" }}>Rose Kate</span>
-                  </span>
-                </div>
-
-                <div className="mt-3 lg:mt-4" aria-hidden="true">
-                  <span className="hero-line hero-giant-line">
-                    <span className={`hero-giant font-display font-bold uppercase ${t.accent}`} style={{ "--d": "120ms" }}>Zonio</span>
-                  </span>
-                </div>
-
-                <div className="hero-overlap relative z-10">
-                  <Reveal delay={200}>
-                    <p className={`font-display text-lg font-medium leading-tight tracking-[-0.01em] sm:text-xl ${t.text}`}>{PROFILE.role}</p>
-                    <p className={`mt-3 max-w-xl text-base leading-relaxed sm:text-lg ${t.textMuted}`}>
-                      I build web experiences, configure networks, and explore practical cybersecurity solutions.
-                    </p>
-                  </Reveal>
-
-                  <Reveal delay={300}>
-                    <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-10">
-                      <a
-                        href="#labs"
-                        className="group inline-flex items-center gap-3 whitespace-nowrap bg-accent-400 px-5 py-4 font-display text-xs font-semibold uppercase tracking-[0.14em] text-onaccent transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-10px_rgba(182,255,46,.6)]"
-                      >
-                        View projects
-                        <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
-                      </a>
-                      <a
-                        href="#aboutme"
-                        onClick={(event) => {
-                          event.preventDefault();
-                          onOpenAbout();
-                        }}
-                        className={`group inline-flex items-center gap-2 whitespace-nowrap px-2 py-4 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:text-accent-400 ${t.textMuted}`}
-                      >
-                        More about me
-                        <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
-                      </a>
-                    </div>
-                  </Reveal>
-                </div>
-              </div>
-
-              {/* Index rail: contact first, then the side links */}
-              <div className="hero-rail min-w-0">
-                <Reveal delay={380}>
-                  <div id="contact" className={`border-t ${t.border} pt-7 scroll-mt-24`}>
-                    <p className={`font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] ${t.textMuted} mb-6 hero-rail-label`}>Side B / 002 <span className="mx-1.5">·</span> Reach me</p>
-                    <div className="hero-rail-list">
-                      {tiles.map((item) => {
-                        const inner = (
-                          <>
-                            <ArrowUpRight size={14} className={`absolute right-0 top-1 hero-rail-arrow ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
-                            <p className={`font-display text-xl sm:text-2xl font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
-                              {item.big}
-                            </p>
-                            <p className={`font-body text-[12px] sm:text-sm ${t.textMuted} mt-1.5 truncate`}>{item.label}</p>
-                          </>
-                        );
-                        const cls = `hero-rail-item group relative block pr-5 text-left ${t.border}`;
-                        return item.onClick ? (
-                          <button key={item.big} type="button" onClick={item.onClick} className={cls}>
-                            {inner}
-                          </button>
-                        ) : (
-                          <a
-                            key={item.big}
-                            href={item.href}
-                            {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                            className={cls}
-                          >
-                            {inner}
-                          </a>
-                        );
-                      })}
-                    </div>
+                <Reveal delay={300}>
+                  <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
+                    <a
+                      href="#labs"
+                      className="group inline-flex w-full items-center justify-center gap-3 whitespace-nowrap bg-accent-400 px-5 py-4 font-display text-xs font-semibold uppercase tracking-[0.14em] text-onaccent transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-10px_rgba(182,255,46,.6)] sm:w-auto"
+                    >
+                      View projects
+                      <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
+                    </a>
+                    <a
+                      href="#aboutme"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onOpenAbout();
+                      }}
+                      className={`group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap border px-2 py-4 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-accent-400 hover:text-accent-400 sm:w-auto sm:border-transparent ${t.border} ${t.textMuted}`}
+                    >
+                      More about me
+                      <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
+                    </a>
                   </div>
-                </Reveal>
-
-                <Reveal delay={440}>
-                  <section aria-label="Side Quest, affiliation, and certification links" className={`mt-8 border-t ${t.border} pt-7`}>
-                    <div className="grid grid-cols-3 gap-x-4 sm:gap-8 hero-quest-grid">
-                      {[
-                        { id: "activities", label: "Side Quest" },
-                        { id: "affiliation", label: "Affiliation" },
-                        { id: "certification", label: "Cert" },
-                      ].map((item) => (
-                        <a key={item.id} href={`#${item.id}`} className="group relative block pr-5">
-                          <ArrowUpRight size={14} className={`absolute right-0 top-1 ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
-                          <p className={`hero-quest-label font-display font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
-                            {item.label}
-                          </p>
-                        </a>
-                      ))}
-                    </div>
-                  </section>
                 </Reveal>
               </div>
             </div>
+
+            {/* Reach me tiles and side links (original design) */}
+            <Reveal delay={440}>
+              <div id="contact" className={`mt-14 sm:mt-20 border-t ${t.border} pt-7 scroll-mt-24`}>
+                <p className={`font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] ${t.textMuted} mb-6`}>Side B / 002 <span className="mx-1.5">·</span> Reach me</p>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4 sm:gap-8">
+                  {tiles.map((item) => {
+                    const inner = (
+                      <>
+                        <ArrowUpRight size={14} className={`absolute right-0 top-1 ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
+                        <p className={`font-display text-xl sm:text-2xl font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
+                          {item.big}
+                        </p>
+                        <p className={`font-body text-[12px] sm:text-sm ${t.textMuted} mt-1.5`}>{item.label}</p>
+                      </>
+                    );
+                    return item.onClick ? (
+                      <button key={item.big} type="button" onClick={item.onClick} className="group relative block pr-5 text-left">
+                        {inner}
+                      </button>
+                    ) : (
+                      <a
+                        key={item.big}
+                        href={item.href}
+                        {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="group relative block pr-5"
+                      >
+                        {inner}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
+
+            <section aria-label="Side Quest, affiliation, and certification links" className={`mt-8 border-t ${t.border} pt-7`}>
+              <div className="grid grid-cols-3 gap-x-4 sm:gap-8">
+                {[
+                  { id: "activities", label: "Side Quest" },
+                  { id: "affiliation", label: "Affiliation" },
+                  { id: "certification", label: "Cert" },
+                ].map((item) => (
+                  <a key={item.id} href={`#${item.id}`} className="group relative block pr-5">
+                    <ArrowUpRight size={14} className={`absolute right-0 top-1 ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
+                    <p className={`font-display text-base sm:text-[28px] font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
+                      {item.label}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
       </div>
