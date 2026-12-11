@@ -222,60 +222,91 @@ const I = ({ children }) => (
 );
 const btn = "group relative flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-accent-400";
 
-export function PlayerControls({ t }) {
+const PlayIcon = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z" /></svg>
+);
+const PauseIcon = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>
+);
+
+/* Music player that lives in the sidebar.
+   collapsed: only the CD play button. expanded: CD, title, status, prev/next and a progress bar. */
+export function SidebarPlayer({ t, collapsed = false, trackVisibility = false }) {
   const p = usePlayer();
-  const rootRef = useRef(null);
   const { setControlsVisible } = p;
+
+  /* The desktop sidebar is always on screen at lg+, so the floating mini player
+     only needs to appear on small screens or while an overlay is open. */
   useEffect(() => {
-    const el = rootRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver(([entry]) => setControlsVisible(entry.isIntersecting), { threshold: 0.15 });
-    io.observe(el);
+    if (!trackVisibility || typeof window.matchMedia === "undefined") return undefined;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setControlsVisible(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
     return () => {
-      io.disconnect();
+      mq.removeEventListener("change", sync);
       setControlsVisible(false);
     };
-  }, [setControlsVisible]);
+  }, [trackVisibility, setControlsVisible]);
+
   const tr = TRACKS[p.track];
   const max = p.dur > 0 ? p.dur : 1;
   const pct = Math.min(100, (p.time / max) * 100);
   const timeLabel = `${fmt(p.time)} / ${fmt(p.dur)}`;
-  const status = !p.AC ? "Audio unavailable" : p.buffering ? "Buffering" : p.playing ? `Playing · ${timeLabel}` : p.time > 0 ? `Paused · ${timeLabel}` : "Press play · no autoplay";
+  const status = !p.AC ? "Audio unavailable" : p.buffering ? "Buffering" : p.playing ? timeLabel : p.time > 0 ? `Paused ${timeLabel}` : "Press play";
+
+  const cd = (
+    <button
+      type="button"
+      onClick={p.toggle}
+      disabled={!p.AC}
+      aria-label={p.active ? "Pause" : "Play"}
+      title={collapsed ? `${p.active ? "Pause" : "Play"} · ${tr.title}` : undefined}
+      className="cd-stage player-cd player-cd-sm"
+      data-playing={p.playing}
+    >
+      <span className="cd-disc">
+        <span className="cd-grooves" />
+        <span className="cd-label" />
+      </span>
+      <span className="cd-gloss" />
+      <span className="player-cd-icon" aria-hidden="true">{p.active ? <PauseIcon size={12} /> : <PlayIcon size={12} />}</span>
+    </button>
+  );
+
+  if (collapsed) {
+    return (
+      <div role="group" aria-label="Music player" className="flex justify-center">
+        {cd}
+      </div>
+    );
+  }
+
+  const ghost = `flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors hover:text-accent-400 disabled:opacity-40 ${t.textMuted}`;
   return (
-    <div ref={rootRef} className="w-full text-left" aria-label="Music player">
-      <div className="flex items-center gap-4">
-        <button type="button" onClick={p.toggle} disabled={!p.AC} aria-label={p.active ? "Pause" : "Play"}
-          className="cd-stage player-cd" data-playing={p.playing}>
-          <span className="cd-disc">
-            <span className="cd-grooves" />
-            <span className="cd-label" />
-          </span>
-          <span className="cd-gloss" />
-          <span className="player-cd-icon" aria-hidden="true">
-            {p.active
-              ? <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>
-              : <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z" /></svg>}
-          </span>
-        </button>
+    <div role="group" aria-label="Music player" className="w-full text-left">
+      <div className="flex items-center gap-3">
+        {cd}
         <div className="min-w-0 flex-1">
-          <p className={`truncate font-display text-base font-bold leading-tight tracking-tight ${t.text}`}>{tr.title}</p>
-          <p className={`mt-0.5 flex items-center gap-2 truncate font-mono text-[10px] uppercase tracking-[0.14em] ${t.textMuted}`} role="status" aria-live="polite">
+          <p className={`truncate font-display text-sm font-bold leading-tight tracking-tight ${t.text}`}>{tr.title}</p>
+          <p className={`mt-0.5 flex items-center gap-1.5 truncate font-mono text-[10px] uppercase tracking-[0.12em] tabular-nums ${t.textMuted}`} role="status" aria-live="polite">
             <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${p.playing ? "animate-pulse bg-accent-400 motion-reduce:animate-none" : p.buffering ? "bg-accent-400/60" : "bg-neutral-500"}`} />
             <span className="truncate">{status}</span>
           </p>
         </div>
-        <div className="flex shrink-0 items-center">
-          <button type="button" onClick={p.prev} aria-label="Previous track" disabled={!p.AC} className={`${btn} !h-9 !w-9 ${t.textMuted} hover:text-accent-400`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
-          </button>
-          <button type="button" onClick={p.next} aria-label="Next track" disabled={!p.AC} className={`${btn} !h-9 !w-9 ${t.textMuted} hover:text-accent-400`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
-          </button>
-        </div>
+        <button type="button" onClick={p.prev} aria-label="Previous track" disabled={!p.AC} className={ghost}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
+        </button>
+        <button type="button" onClick={p.next} aria-label="Next track" disabled={!p.AC} className={`${ghost} -ml-2`}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
+        </button>
       </div>
-      <input type="range" min="0" max={max} step="0.1" value={Math.min(p.time, max)} onChange={(e) => p.seek(+e.target.value)}
+      <input
+        type="range" min="0" max={max} step="0.1" value={Math.min(p.time, max)}
+        onChange={(e) => p.seek(+e.target.value)}
         aria-label="Track progress" aria-valuetext={`${fmt(p.time)} of ${fmt(p.dur)}`} disabled={!p.AC}
-        className="cd-range mt-4 w-full" style={{ "--p": `${pct}%` }} />
+        className="cd-range mt-2 w-full" style={{ "--p": `${pct}%` }}
+      />
     </div>
   );
 }

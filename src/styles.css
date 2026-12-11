@@ -398,7 +398,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
   }
 }
 .hero-overlap { margin-top: 2rem; }
-@media (min-width: 1024px) { .hero-overlap { margin-top: calc(var(--giant) * -0.24); } }
+@media (min-width: 1024px) { .hero-overlap { margin-top: calc(var(--giant) * -0.04); } }
 .pl {
   position: fixed;
   inset: 0;
@@ -470,3 +470,37 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
   .pl-line > span { transform: none; }
   .pl { transition-duration: 0.001ms !important; transition-delay: 0s !important; }
 }
+
+.cd-stage.player-cd.player-cd-sm { width: 40px; }
+.player-cd-sm::before { inset: -6px; }
+.player-cd-sm .cd-label { inset: 28%; border-width: 2px; }
+
+/* Hero reflow: identity column + index rail (container-based, so it respects the sidebar width) */
+.hero-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+.hero-rail-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+.hero-quest-label { font-size: 1rem; }
+@media (min-width: 640px) {
+  .hero-split { gap: 5rem; }
+  .hero-rail-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  .hero-quest-label { font-size: 1.75rem; }
+}
+.hero-rail-item { border-bottom-width: 0; }
+@container (min-width: 60rem) {
+  .hero-frame { --rail: 21rem; --split-gap: 4rem; }
+  .hero-split { grid-template-columns: minmax(0, 1fr) var(--rail); column-gap: var(--split-gap); row-gap: 0; }
+  .hero-rail { display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero-rail-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-rail-item { padding: 1rem 0; border-bottom-width: 1px; }
+  .hero-rail-item:last-child { border-bottom-width: 0; padding-bottom: 0; }
+  .hero-rail-item .hero-rail-arrow { top: 1.4rem; }
+  .hero-quest-grid { display: flex; justify-content: space-between; gap: 1rem; }
+  .hero-quest-label { font-size: 1rem; white-space: nowrap; }
+  .hero-overlap { margin-top: calc(var(--giant) * -0.04); }
+}
+@supports (width: 1cqw) {
+  @container (min-width: 60rem) {
+    .hero-frame { --giant: calc((min(100cqw, 72rem) - var(--hp) * 2 - var(--rail) - var(--split-gap)) / 3.056); }
+  }
+}
+
+.font-prose { font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.005em; text-wrap: pretty; }

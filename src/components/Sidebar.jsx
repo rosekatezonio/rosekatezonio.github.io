@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { PROFILE, RESUME_URL, SKILL_TOTAL, ALL_PROJECTS, EXPERIENCE, AFFILIATIONS, CERTIFICATIONS } from "../data.js";
 import { House, User, Layers, Trophy, LayoutGrid, Briefcase, Users, Award, Download, Github, Linkedin, Mail, X, PanelLeft, Contrast, ArrowUpRight } from "../icons.jsx";
 import { useMonthlyVisits } from "../visits.js";
+import { SidebarPlayer } from "./CDPlayer.jsx";
 
 export const SIDEBAR_GROUPS = [
   {
@@ -160,6 +161,10 @@ export function Sidebar({ t, isDark, collapsed: collapsedPref, onToggleCollapse,
           </div>
         ))}
       </nav>
+
+      <div className={`shrink-0 border-t ${t.border} ${collapsed ? "py-3" : "px-4 py-3"}`}>
+        <SidebarPlayer t={t} collapsed={collapsed} trackVisibility={!mobile} />
+      </div>
 
       <div className={`shrink-0 border-t ${t.border} ${collapsed ? "py-3 flex flex-col items-center gap-2" : "px-5 py-3 flex items-center justify-between"}`}>
         <div
