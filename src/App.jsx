@@ -13,7 +13,7 @@ import { CertificationSection, AboutMeSection, AffiliationSection, ActivitiesJou
 import { SkillsArchive, ProjectArchive, ProjectDetail } from "./components/Archives.jsx";
 
 function AppInner() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("theme-light", !isDark);
@@ -239,7 +239,7 @@ function AppInner() {
       <WaveDivider />
       <GithubActivity t={t} isDark={isDark} />
 
-      <AlbumCredits t={t} />
+      <AlbumCredits t={t} isDark={isDark} onContact={openContact} openResumes={openResumes} />
 
       {archiveOpen && <ProjectArchive t={t} isDark={isDark} onClose={closeArchive} instant={archiveInstant} />}
       {projectSlug && <ProjectDetail key={projectSlug} t={t} isDark={isDark} project={PROJECT_BY_SLUG[projectSlug]} onBack={closeProject} />}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { ContactBlock } from "./Home.jsx";
 import { PortfolioImage } from "../images.jsx";
 import { PROFILE, hasLink } from "../data.js";
 import { Reveal, SectionHeading, SectionLabel, ActivityLink } from "./ui.jsx";
@@ -251,7 +252,7 @@ export function GithubActivity({ t, isDark }) {
   );
 }
 
-export function AlbumCredits({ t }) {
+export function AlbumCredits({ t, isDark, onContact, openResumes }) {
   const { setAtEnd } = usePlayer();
   const ref = useRef(null);
   useEffect(() => {
@@ -269,31 +270,28 @@ export function AlbumCredits({ t }) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
   };
-  const link = `inline-flex items-center gap-1.5 transition-colors hover:text-accent-400 ${t.textMuted}`;
 
   return (
     <footer ref={ref} className={`border-t ${t.border}`}>
-      <div className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pb-20 sm:pt-12">
-        <div className="grid justify-items-center gap-8 text-center sm:grid-cols-[1fr_auto] sm:items-end sm:justify-items-stretch sm:text-left">
-          <div className="space-y-2 font-mono text-[11px] uppercase leading-relaxed tracking-widest sm:text-xs">
-            <p className={t.text}>Designed &amp; developed by {PROFILE.fullName}</p>
-            <p className={t.textMuted}>Built with curiosity and code</p>
-            <p className={t.textFaint}>© {new Date().getFullYear()}</p>
-          </div>
-          <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-widest sm:justify-start sm:text-xs">
-            {hasLink(PROFILE.github) && (
-              <a href={PROFILE.github} target="_blank" rel="noreferrer" className={link}>GitHub <ArrowUpRight size={12} /></a>
-            )}
-            {hasLink(PROFILE.linkedin) && (
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className={link}>LinkedIn <ArrowUpRight size={12} /></a>
-            )}
-            <button type="button" onClick={toTop} className={link}>Back to top ↑</button>
-          </nav>
+      <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
+        <div id="contact" className="scroll-mt-24 pb-14 sm:pb-20">
+          <ContactBlock t={t} isDark={isDark} onContact={onContact} openResumes={openResumes} />
         </div>
-        <p className={`mt-12 flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] sm:justify-start ${t.accent}`}>
-          <span aria-hidden="true" className="h-px w-8 bg-accent-400" />
-          End of album
-        </p>
+
+        <div className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-5 border-t ${t.border} pt-8 sm:pt-10`}>
+          <p className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] ${t.accent}`}>
+            <span aria-hidden="true" className="h-px w-8 bg-accent-400" />
+            End of album
+          </p>
+          <button
+            type="button"
+            onClick={toTop}
+            className={`group inline-flex items-center gap-2 rounded-full border px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-accent-400 hover:bg-accent-400 hover:text-onaccent ${t.border} ${t.text}`}
+          >
+            Back to top
+            <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5">↑</span>
+          </button>
+        </div>
       </div>
     </footer>
   );

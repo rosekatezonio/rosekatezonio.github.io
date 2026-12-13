@@ -1,4 +1,4 @@
-import { EqMeter, WaveDivider, usePlayer } from "./CDPlayer.jsx";
+import { EqMeter, WaveDivider } from "./CDPlayer.jsx";
 import React, { useState } from "react";
 import { PortfolioImage, img } from "../images.jsx";
 import { Reveal, SectionHeading, SectionLabel, ViewMore, headline } from "./ui.jsx";
@@ -84,71 +84,29 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
 
 
 export function HeroSection({ t, isDark, onContact, openResumes, onOpenAbout }) {
-  const player = usePlayer();
-  const playing = !!(player && player.playing);
-  const [photoHover, setPhotoHover] = useState(false);
-  const [photoOverride, setPhotoOverride] = useState(null);
-  const photoColor = photoOverride ? photoOverride === "color" : photoHover;
-  const togglePhoto = () => setPhotoOverride(photoColor ? "gray" : "color");
-  const tiles = [
-    { big: "Resume", label: "Download CV", onClick: openResumes },
-    { big: "LinkedIn", label: "Let's connect", href: PROFILE.linkedin, external: true },
-    { big: "Email", label: PROFILE.email, onClick: onContact },
-    { big: "GitHub", label: "See my code", href: PROFILE.github, external: true },
-  ];
   return (
     <section id="hero" className="relative flex overflow-hidden pt-16 lg:min-h-[100svh] lg:pt-0">
-      <div className="hero-cq flex w-full">
-        <div className="hero-frame flex w-full">
-          <h1 className="sr-only">Rose Kate Zonio, {PROFILE.role}</h1>
+      <div className="mx-auto flex w-full max-w-6xl flex-col px-5 pb-8 pt-6 sm:px-8 lg:pb-10 lg:pt-[min(4vh,3rem)]">
+        <div className="my-auto py-12 sm:py-16 lg:py-8">
+          <div className="hero-cq">
+            <h1 className={`hero-name-one font-display font-bold leading-[1.02] tracking-[-0.045em] ${t.text}`}>
+              <span className="hero-line"><span style={{ "--d": "60ms" }}>Rose Kate Zonio</span></span>
+            </h1>
+          </div>
 
-          <div className="mx-auto flex w-full max-w-6xl flex-col px-5 pb-8 pt-6 sm:px-8 lg:pb-10 lg:pt-[min(4vh,3rem)]">
-            <div className="hero-stage my-auto py-8 sm:py-10 lg:py-6">
-              {/* Album sleeve with the record peeking out; the record spins while music plays */}
-              <Reveal delay={60}>
-                <div className="hero-art">
-                  <div className="hero-vinyl" data-playing={playing ? "true" : "false"} aria-hidden="true">
-                    <span className="hero-vinyl-spin">
-                      <span className="hero-vinyl-label" />
-                    </span>
-                  </div>
-
-                  <div className={`hero-sleeve border ${t.border} ${isDark ? "bg-neutral-900" : "bg-white"}`}>
-                    <p className="hero-sleeve-meta flex items-center justify-between gap-3 font-mono font-semibold uppercase">
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        <span aria-hidden="true" className="hero-rule h-px w-6 shrink-0 bg-accent-400 sm:w-9" />
-                        <span className={`truncate ${t.textMuted}`}>Side A / 001</span>
-                      </span>
-                      <span className={`text-right ${t.textMuted}`}>{PROFILE.location}</span>
-                    </p>
-
-                    <div className="grid flex-1 place-items-center" aria-hidden="true">
-                      <span className="hero-line hero-sleeve-giant">
-                        <span className={`hero-giant font-display font-bold uppercase ${t.accent}`} style={{ "--d": "120ms" }}>Zonio</span>
-                      </span>
-                    </div>
-
-                    <div aria-hidden="true">
-                      <span className="hero-line">
-                        <span className={`hero-sleeve-name font-display font-bold uppercase leading-none tracking-[-0.03em] ${t.text}`} style={{ "--d": "60ms" }}>Rose Kate</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* Liner notes: role, tagline, actions */}
-              <div className="min-w-0">
-                <Reveal delay={200}>
-                  <p className={`font-display text-2xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-3xl lg:text-4xl ${t.text}`}>
-                    {PROFILE.role.split(" · ").map((part, i) => (
-                      <span key={part} className={`block ${i > 0 ? t.accent : ""}`}>{part}</span>
-                    ))}
-                  </p>
-                  <p className={`mt-4 max-w-md text-base leading-relaxed sm:text-lg ${t.textMuted}`}>
-                    I build web experiences, configure networks, and explore practical cybersecurity solutions.
-                  </p>
-                </Reveal>
+          <div className="min-w-0">
+            <Reveal delay={260}>
+              <p className={`mt-6 text-balance font-display text-lg font-medium leading-snug tracking-[-0.01em] sm:mt-7 sm:text-2xl ${t.text}`}>
+                {PROFILE.role}
+              </p>
+              <p className={`mt-3 max-w-md text-base leading-relaxed sm:text-lg ${t.textMuted}`}>
+                I build web experiences, configure networks, and explore practical cybersecurity solutions.
+              </p>
+              <p className={`mt-5 flex items-center gap-2 text-sm ${t.textMuted}`}>
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent-400 ring-4 ring-accent-400/20" />
+                {PROFILE.location}
+              </p>
+            </Reveal>
 
                 <Reveal delay={300}>
                   <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
@@ -172,44 +130,10 @@ export function HeroSection({ t, isDark, onContact, openResumes, onOpenAbout }) 
                     </a>
                   </div>
                 </Reveal>
-              </div>
-            </div>
+          </div>
+        </div>
 
-            {/* Reach me tiles and side links (original design) */}
-            <Reveal delay={440}>
-              <div id="contact" className={`mt-14 sm:mt-20 border-t ${t.border} pt-7 scroll-mt-24`}>
-                <p className={`font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] ${t.textMuted} mb-6`}>Side B / 002 <span className="mx-1.5">·</span> Reach me</p>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4 sm:gap-8">
-                  {tiles.map((item) => {
-                    const inner = (
-                      <>
-                        <ArrowUpRight size={14} className={`absolute right-0 top-1 ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
-                        <p className={`font-display text-xl sm:text-2xl font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
-                          {item.big}
-                        </p>
-                        <p className={`font-body text-[12px] sm:text-sm ${t.textMuted} mt-1.5`}>{item.label}</p>
-                      </>
-                    );
-                    return item.onClick ? (
-                      <button key={item.big} type="button" onClick={item.onClick} className="group relative block pr-5 text-left">
-                        {inner}
-                      </button>
-                    ) : (
-                      <a
-                        key={item.big}
-                        href={item.href}
-                        {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="group relative block pr-5"
-                      >
-                        {inner}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            </Reveal>
-
-            <section aria-label="Side Quest, affiliation, and certification links" className={`mt-8 border-t ${t.border} pt-7`}>
+            <section aria-label="Side Quest, affiliation, and certification links" className={`mt-10 border-t ${t.border} pt-7 sm:mt-14`}>
               <div className="grid grid-cols-3 gap-x-4 sm:gap-8">
                 {[
                   { id: "activities", label: "Side Quest" },
@@ -225,10 +149,31 @@ export function HeroSection({ t, isDark, onContact, openResumes, onOpenAbout }) 
                 ))}
               </div>
             </section>
-          </div>
-        </div>
       </div>
     </section>
+  );
+}
+
+
+export function ContactBlock({ t, isDark, onContact, openResumes }) {
+  const pill = "inline-block rounded-full px-3 py-0.5 align-baseline leading-[1.5] font-medium transition-[transform,filter] duration-200 hover:-translate-y-px hover:brightness-110";
+  const solid = (bg, fg) => ({ backgroundColor: bg, color: fg });
+  return (
+    <Reveal>
+      <p className={`mb-8 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:mb-10 sm:text-[11px] ${t.textMuted}`}>Side B / 002 <span className="mx-1.5">·</span> Reach me</p>
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+        <h2 className={`font-prose text-[2.25rem] font-normal leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem] ${t.text}`}>
+          Let&rsquo;s build something<br className="hidden sm:block" /> people can rely on
+        </h2>
+        <p className={`font-prose max-w-md text-[1.0625rem] leading-[1.9] sm:text-lg lg:justify-self-end ${t.text}`}>
+          I love building web apps and the networks underneath them. Start with my{" "}
+          <button type="button" onClick={openResumes} className={pill} style={solid("#B6FF2E", "#0B0B0C")}>Resume</button>, then find me on{" "}
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={pill} style={solid("#0A66C2", "#FFFFFF")}>LinkedIn</a> or{" "}
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className={pill} style={isDark ? solid("#FFFFFF", "#0B0B0C") : solid("#0B0B0C", "#FFFFFF")}>GitHub</a>. If you&rsquo;d rather write, send an email to{" "}
+          <button type="button" onClick={onContact} className={pill} style={solid("#E8590C", "#FFFFFF")}>{PROFILE.email}</button>.
+        </p>
+      </div>
+    </Reveal>
   );
 }
 

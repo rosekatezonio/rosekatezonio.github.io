@@ -231,7 +231,7 @@ const PauseIcon = ({ size = 14 }) => (
 
 /* Music player that lives in the sidebar.
    collapsed: only the CD play button. expanded: CD, title, status, prev/next and a progress bar. */
-export function SidebarPlayer({ t, collapsed = false, trackVisibility = false }) {
+export function SidebarPlayer({ t, collapsed = false, trackVisibility = false, trailing = null }) {
   const p = usePlayer();
   const { setControlsVisible } = p;
 
@@ -276,37 +276,43 @@ export function SidebarPlayer({ t, collapsed = false, trackVisibility = false })
 
   if (collapsed) {
     return (
-      <div role="group" aria-label="Music player" className="flex justify-center">
-        {cd}
-      </div>
+      <>
+        <div role="group" aria-label="Music player" className="flex justify-center">
+          {cd}
+        </div>
+        {trailing}
+      </>
     );
   }
 
-  const ghost = `flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors hover:text-accent-400 disabled:opacity-40 ${t.textMuted}`;
+  const ghost = `flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors hover:text-accent-400 disabled:opacity-40 ${t.textMuted}`;
   return (
     <div role="group" aria-label="Music player" className="w-full text-left">
       <div className="flex items-center gap-3">
         {cd}
         <div className="min-w-0 flex-1">
-          <p className={`truncate font-display text-sm font-bold leading-tight tracking-tight ${t.text}`}>{tr.title}</p>
+          <p title={tr.title} className={`truncate font-display text-sm font-bold leading-tight tracking-tight ${t.text}`}>{tr.title}</p>
           <p className={`mt-0.5 flex items-center gap-1.5 truncate font-mono text-[10px] uppercase tracking-[0.12em] tabular-nums ${t.textMuted}`} role="status" aria-live="polite">
             <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${p.playing ? "animate-pulse bg-accent-400 motion-reduce:animate-none" : p.buffering ? "bg-accent-400/60" : "bg-neutral-500"}`} />
             <span className="truncate">{status}</span>
           </p>
         </div>
+        {trailing}
+      </div>
+      <div className="mt-1.5 flex items-center gap-1">
         <button type="button" onClick={p.prev} aria-label="Previous track" disabled={!p.AC} className={ghost}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
         </button>
-        <button type="button" onClick={p.next} aria-label="Next track" disabled={!p.AC} className={`${ghost} -ml-2`}>
+        <input
+          type="range" min="0" max={max} step="0.1" value={Math.min(p.time, max)}
+          onChange={(e) => p.seek(+e.target.value)}
+          aria-label="Track progress" aria-valuetext={`${fmt(p.time)} of ${fmt(p.dur)}`} disabled={!p.AC}
+          className="cd-range min-w-0 flex-1" style={{ "--p": `${pct}%` }}
+        />
+        <button type="button" onClick={p.next} aria-label="Next track" disabled={!p.AC} className={ghost}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
         </button>
       </div>
-      <input
-        type="range" min="0" max={max} step="0.1" value={Math.min(p.time, max)}
-        onChange={(e) => p.seek(+e.target.value)}
-        aria-label="Track progress" aria-valuetext={`${fmt(p.time)} of ${fmt(p.dur)}`} disabled={!p.AC}
-        className="cd-range mt-2 w-full" style={{ "--p": `${pct}%` }}
-      />
     </div>
   );
 }
