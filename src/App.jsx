@@ -224,7 +224,7 @@ function AppInner() {
 
       <ScrollProgress />
       <MiniPlayer t={t} />
-      <HeroSection t={t} isDark={isDark} onContact={openContact} openResumes={openResumes} onOpenAbout={() => openPanel("aboutme")} />
+      <HeroSection t={t} isDark={isDark} onContact={openContact} openResumes={openResumes} />
       <SkillsSection t={t} isDark={isDark} onOpenSkills={openSkills} />
       <WaveDivider />
       <ProjectsSection

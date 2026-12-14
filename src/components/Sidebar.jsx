@@ -12,7 +12,6 @@ export const SIDEBAR_GROUPS = [
   {
     label: "About Me",
     items: [
-      { id: "aboutme", label: "About", Icon: User },
       { id: "skills", label: "Skills", Icon: Layers, count: SKILL_TOTAL },
       { id: "activities", label: "Side Quest", Icon: Trophy },
     ],

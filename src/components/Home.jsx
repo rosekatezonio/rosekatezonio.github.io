@@ -4,6 +4,7 @@ import { PortfolioImage, img } from "../images.jsx";
 import { Reveal, SectionHeading, SectionLabel, ViewMore, headline } from "./ui.jsx";
 import { ProjectShowcase } from "./ProjectShowcase.jsx";
 import { PinnedProjects, usePinnedEnabled } from "./PinnedProjects.jsx";
+import { PixelRose } from "./PixelRose.jsx";
 import { PROFILE, TOOLKIT_GROUPS, slugOf, LABS, WEB_APPS, ALL_PROJECTS, EXPERIENCE, PATHWAY_ICONS, experienceYear, HOME_PROJECT_BY_TAB } from "../data.js";
 import { Wrench, Code2, Network, ArrowUpRight, ArrowRight, Briefcase } from "../icons.jsx";
 
@@ -84,72 +85,73 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
 }
 
 
-export function HeroSection({ t, isDark, onContact, openResumes, onOpenAbout }) {
+export function HeroSection({ t, isDark, onContact, openResumes }) {
   return (
     <section id="hero" className="relative flex overflow-hidden pt-16 lg:min-h-[100svh] lg:pt-0">
       <div className="mx-auto flex w-full max-w-6xl flex-col px-5 pb-8 pt-6 sm:px-8 lg:pb-10 lg:pt-[min(4vh,3rem)]">
-        <div className="my-auto py-12 sm:py-16 lg:py-8">
-          <div className="hero-cq">
-            <h1 className={`hero-name-one font-display font-bold leading-[1.02] tracking-[-0.045em] ${t.text}`}>
-              <span className="hero-line"><span style={{ "--d": "60ms" }}>Rose Kate Zonio</span></span>
-            </h1>
-          </div>
-
-          <div className="min-w-0">
-            <Reveal delay={260}>
-              <p className={`mt-6 text-balance font-display text-lg font-medium leading-snug tracking-[-0.01em] sm:mt-7 sm:text-2xl ${t.text}`}>
-                {PROFILE.role}
-              </p>
-              <p className={`mt-3 max-w-md text-base leading-relaxed sm:text-lg ${t.textMuted}`}>
-                I build web experiences, configure networks, and explore practical cybersecurity solutions.
-              </p>
-              <p className={`mt-5 flex items-center gap-2 text-sm ${t.textMuted}`}>
-                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent-400 ring-4 ring-accent-400/20" />
-                {PROFILE.location}
-              </p>
+        <div className="my-auto py-10 sm:py-14 lg:py-8">
+          <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            {/* The rose grows in on the left */}
+            <Reveal>
+              <PixelRose className="mx-auto w-[min(70%,17rem)] lg:w-full lg:max-w-[23rem]" />
             </Reveal>
 
-                <Reveal delay={300}>
-                  <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
-                    <a
-                      href="#labs"
-                      className="group inline-flex w-full items-center justify-center gap-3 whitespace-nowrap bg-accent-400 px-5 py-4 font-display text-xs font-semibold uppercase tracking-[0.14em] text-onaccent transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-10px_rgba(182,255,46,.6)] sm:w-auto"
-                    >
-                      View projects
-                      <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
-                    </a>
-                    <a
-                      href="#aboutme"
-                      onClick={(event) => {
-                        event.preventDefault();
-                        onOpenAbout();
-                      }}
-                      className={`group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap border px-2 py-4 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-accent-400 hover:text-accent-400 sm:w-auto sm:border-transparent ${t.border} ${t.textMuted}`}
-                    >
-                      More about me
-                      <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
-                    </a>
-                  </div>
-                </Reveal>
+            {/* Intro + headline on the right */}
+            <div className="min-w-0">
+              <Reveal delay={120}>
+                <h1 className={`font-mono text-[11px] font-semibold uppercase tracking-[0.2em] sm:text-xs ${t.textMuted}`}>
+                  {PROFILE.fullName} <span className="mx-1.5">·</span> {PROFILE.role}
+                </h1>
+                <p className={`mt-6 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] ${t.accent}`}>A little about me</p>
+                <div className={`mt-4 max-w-md space-y-4 font-body text-[15px] leading-relaxed ${t.textMuted}`}>
+                  <p>
+                    I believe every great solution starts with curiosity. Whether it&rsquo;s writing code, exploring how systems work, or solving
+                    technical problems, I&rsquo;m always looking for opportunities to learn and create something meaningful.
+                  </p>
+                  <p>
+                    My journey in Computer Engineering has allowed me to explore software development, networking, IT support, and cybersecurity.
+                    Each project and challenge gives me something new to learn and build upon.
+                  </p>
+                </div>
+              </Reveal>
+
+              <Reveal delay={240}>
+                <h2 className={`mt-8 font-prose text-[2.25rem] font-normal leading-[1.08] tracking-[-0.02em] sm:mt-10 sm:text-5xl lg:text-[3.25rem] ${t.text}`}>
+                  Growing through every line of code, every challenge, and every new idea.
+                </h2>
+              </Reveal>
+
+              <Reveal delay={320}>
+                <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
+                  <a
+                    href="#labs"
+                    className="group inline-flex w-full items-center justify-center gap-3 whitespace-nowrap bg-accent-400 px-5 py-4 font-display text-xs font-semibold uppercase tracking-[0.14em] text-onaccent transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-10px_rgba(182,255,46,.6)] sm:w-auto"
+                  >
+                    View projects
+                    <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
 
-            <section aria-label="Side Quest, affiliation, and certification links" className={`mt-10 border-t ${t.border} pt-7 sm:mt-14`}>
-              <div className="grid grid-cols-3 gap-x-4 sm:gap-8">
-                {[
-                  { id: "activities", label: "Side Quest" },
-                  { id: "affiliation", label: "Affiliation" },
-                  { id: "certification", label: "Cert" },
-                ].map((item) => (
-                  <a key={item.id} href={`#${item.id}`} className="group relative block pr-5">
-                    <ArrowUpRight size={14} className={`absolute right-0 top-1 ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
-                    <p className={`font-display text-base sm:text-[28px] font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
-                      {item.label}
-                    </p>
-                  </a>
-                ))}
-              </div>
-            </section>
+        <section aria-label="Side Quest, affiliation, and certification links" className={`mt-6 border-t ${t.border} pt-7 sm:mt-10`}>
+          <div className="grid grid-cols-3 gap-x-4 sm:gap-8">
+            {[
+              { id: "activities", label: "Side Quest" },
+              { id: "affiliation", label: "Affiliation" },
+              { id: "certification", label: "Cert" },
+            ].map((item) => (
+              <a key={item.id} href={`#${item.id}`} className="group relative block pr-5">
+                <ArrowUpRight size={14} className={`absolute right-0 top-1 ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
+                <p className={`font-display text-base sm:text-[28px] font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
+                  {item.label}
+                </p>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
     </section>
   );
