@@ -7,6 +7,8 @@ const HARD_LIMIT = 30000;
 const FONT_WAIT = 1200;
 const SETTLE = 600;
 const FADE = 900;
+const BLOCKS = 24; // blocks in the progress bar
+const STEPS = 28; // the name fills in this many chunky steps
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -23,7 +25,7 @@ export function Preloader({ onReady, onDone }) {
     const reveal = () => alive && setFontOk(true);
     const timer = setTimeout(reveal, FONT_WAIT);
     const fonts = document.fonts;
-    (fonts && fonts.load ? fonts.load("700 1em Archivo") : Promise.resolve()).then(reveal, reveal);
+    (fonts && fonts.load ? fonts.load('700 1em "Pixelify Sans"') : Promise.resolve()).then(reveal, reveal);
     return () => {
       alive = false;
       clearTimeout(timer);
@@ -79,6 +81,8 @@ export function Preloader({ onReady, onDone }) {
   if (phase === "gone") return null;
 
   const percent = Math.round(shown);
+  const stepped = shown >= 99.9 ? 100 : (Math.floor((shown / 100) * STEPS) / STEPS) * 100;
+  const lit = shown >= 99.9 ? BLOCKS : Math.floor((shown / 100) * BLOCKS);
   const [first, ...rest] = PROFILE.fullName.split(" ");
   const surname = rest.pop();
   const given = [first, ...rest].join(" ");
@@ -93,22 +97,26 @@ export function Preloader({ onReady, onDone }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
-      style={{ "--p": `${shown.toFixed(2)}%`, "--pv": (shown / 100).toFixed(4) }}
+      style={{ "--p": `${stepped.toFixed(2)}%` }}
     >
       <div className="pl-inner">
         <h1 className="pl-name" aria-label={PROFILE.fullName}>
           <span className="pl-line" aria-hidden="true">
-            <span className="pl-first font-display" style={{ "--d": "60ms" }}>{given}</span>
+            <span className="pl-first" style={{ "--d": "60ms" }}>{given}</span>
           </span>
           <span className="pl-line pl-line-giant" aria-hidden="true">
-            <span className="pl-last font-display" style={{ "--d": "180ms" }}>
+            <span className="pl-last" style={{ "--d": "180ms" }}>
               <span className="pl-outline">{surname}</span>
               <span className="pl-solid">{surname}</span>
             </span>
           </span>
         </h1>
-        <div className="pl-meta font-mono" aria-hidden="true">
-          <span className="pl-rule"><i /></span>
+        <div className="pl-meta" aria-hidden="true">
+          <span className="pl-blocks">
+            {Array.from({ length: BLOCKS }, (_, i) => (
+              <i key={i} className={i < lit ? "on" : ""} />
+            ))}
+          </span>
           <span className="pl-pct">{String(percent).padStart(3, "0")}%</span>
         </div>
       </div>

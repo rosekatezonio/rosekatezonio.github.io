@@ -60,7 +60,7 @@ function ToolkitCategory({ group, open, onToggle, t, isDark }) {
         >
           <span className={`pt-1 font-mono text-xs tabular-nums sm:pt-2 ${t.accent}`}>{group.num}</span>
           <span className="min-w-0">
-            <span className={`block font-display text-2xl font-bold uppercase leading-tight tracking-tight transition-colors group-hover:text-accent-400 sm:text-4xl ${open ? t.accent : t.text}`}>
+            <span className={`block font-statement text-2xl leading-tight transition-colors group-hover:text-accent-400 sm:text-4xl ${open ? t.accent : t.text}`}>
               {group.title}
             </span>
             <span className={`mt-2 block font-mono text-xs uppercase leading-relaxed tracking-wider ${t.textMuted}`}>
@@ -434,7 +434,7 @@ export function ProjectDetail({ t, isDark, project: p, onBack }) {
         <a href="#archive" className={`inline-flex items-center gap-2 text-sm ${t.textMuted} hover:text-accent-400 transition-colors`}>
           <ArrowRight size={14} className="rotate-180" /> All projects
         </a>
-        <h1 className="font-display font-bold text-3xl sm:text-5xl mt-10">{p.title}</h1>
+        <h1 className="font-statement text-4xl leading-[1.05] sm:text-6xl mt-10">{p.title}</h1>
         <p className={`mt-4 text-base sm:text-lg ${t.textMuted}`}>{taglineOf(p)}</p>
 
         <div className={`mt-10 py-4 border-y ${t.border} flex flex-wrap items-center justify-between gap-4`}>
@@ -480,27 +480,27 @@ export function ProjectDetail({ t, isDark, project: p, onBack }) {
         )}
 
         <section className="mt-12">
-          <h2 className="font-display font-semibold text-lg">Overview</h2>
+          <h2 className="font-statement text-2xl">Overview</h2>
           <p className={`mt-3 leading-relaxed copy-justify ${t.textMuted}`}>{renderDescription(p.description, t)}</p>
         </section>
 
         {p.detail?.problem && (
           <section className="mt-10">
-            <h2 className="font-display font-semibold text-lg">The problem</h2>
+            <h2 className="font-statement text-2xl">The problem</h2>
             <p className={`mt-3 leading-relaxed copy-justify ${t.textMuted}`}>{p.detail.problem}</p>
           </section>
         )}
 
         {p.detail?.approach && (
           <section className="mt-10">
-            <h2 className="font-display font-semibold text-lg">Goal & approach</h2>
+            <h2 className="font-statement text-2xl">Goal & approach</h2>
             <p className={`mt-3 leading-relaxed copy-justify ${t.textMuted}`}>{p.detail.approach}</p>
           </section>
         )}
 
         {p.highlights && p.highlights.length > 0 && (
           <section className="mt-10">
-            <h2 className="font-display font-semibold text-lg">Highlights</h2>
+            <h2 className="font-statement text-2xl">Highlights</h2>
             <ul className="mt-3 space-y-2.5">
               {p.highlights.map((h) => (
                 <li key={h} className={`flex gap-3 leading-relaxed ${t.textMuted}`}>
@@ -513,7 +513,7 @@ export function ProjectDetail({ t, isDark, project: p, onBack }) {
         )}
 
         <section className="mt-10">
-          <h2 className="font-display font-semibold text-lg">Built with</h2>
+          <h2 className="font-statement text-2xl">Built with</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {p.tags.map((tag) => (
               <span key={tag} className={`rounded-full border ${t.border} px-3 py-1 text-sm ${t.textMuted}`}>{tag}</span>
@@ -523,7 +523,7 @@ export function ProjectDetail({ t, isDark, project: p, onBack }) {
 
         {p.detail?.challenges?.length > 0 && (
           <section className="mt-10">
-            <h2 className="font-display font-semibold text-lg">Challenges & fixes</h2>
+            <h2 className="font-statement text-2xl">Challenges & fixes</h2>
             <ul className={`mt-3 border-t ${t.border}`}>
               {p.detail.challenges.map((c) => (
                 <li key={c.title} className={`border-b ${t.border} py-4`}>
@@ -537,7 +537,7 @@ export function ProjectDetail({ t, isDark, project: p, onBack }) {
 
         {(p.detail?.learned || p.detail?.next) && (
           <section className="mt-10">
-            <h2 className="font-display font-semibold text-lg">Takeaways & next steps</h2>
+            <h2 className="font-statement text-2xl">Takeaways & next steps</h2>
             {p.detail.learned && (
               <p className={`mt-3 leading-relaxed copy-justify ${t.textMuted}`}>
                 <span className={`font-medium ${t.text}`}>Learned: </span>

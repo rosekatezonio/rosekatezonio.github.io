@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useRemoteImages } from "./images.jsx";
 import { NAV_LINKS, PROFILE, theme, PROJECT_BY_SLUG, RESUME_URL, slugOf } from "./data.js";
 import { Sun, Moon, Menu, X } from "./icons.jsx";
+import { getStoredDark, storeDark } from "./theme.js";
 import { NetworkCanvas } from "./components/NetworkCanvas.jsx";
 import { Sidebar } from "./components/Sidebar.jsx";
 import { SectionPanel, ScrollProgress } from "./components/ui.jsx";
@@ -13,10 +14,11 @@ import { CertificationSection, AboutMeSection, AffiliationSection, ActivitiesJou
 import { SkillsArchive, ProjectArchive, ProjectDetail } from "./components/Archives.jsx";
 
 function AppInner() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(getStoredDark);
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("theme-light", !isDark);
+    storeDark(isDark);
     return () => root.classList.remove("theme-light");
   }, [isDark]);
   useRemoteImages();

@@ -209,7 +209,7 @@ export function AffiliationSection({ t, isDark }) {
                     <span className="font-display text-sm font-semibold text-slate-900">{org.abbr}</span>
                   )}
                 </div>
-                <h3 className={`min-w-0 text-balance font-display text-[1.65rem] font-bold uppercase leading-[1.04] tracking-tight sm:text-4xl lg:text-[2.6rem] ${t.text}`}>
+                <h3 className={`min-w-0 text-balance font-statement text-[1.75rem] leading-[1.08] sm:text-4xl lg:text-[2.6rem] ${t.text}`}>
                   <span className={`mr-2 font-mono text-sm font-normal tracking-widest ${t.accent}`}>{String(i + 1).padStart(2, "0")} —</span>
                   {org.company}
                 </h3>

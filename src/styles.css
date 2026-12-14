@@ -396,47 +396,66 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 .hero-overlap { margin-top: 2rem; }
 @media (min-width: 1024px) { .hero-overlap { margin-top: calc(var(--giant) * -0.04); } }
 .pl {
+  --pl-bg: #0B0B0C;
+  --pl-ink: #F5F5F5;
+  --pl-sub: #A0A0A0;
   position: fixed;
   inset: 0;
   z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0B0B0C;
-  color: #F5F5F5;
-  transition: opacity 0.6s ease 0.2s, visibility 0s linear 0.8s;
+  background: var(--pl-bg);
+  color: var(--pl-ink);
+  font-family: 'Pixelify Sans', 'Courier New', monospace;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
+  transition: opacity 0.6s steps(6, end) 0.2s, visibility 0s linear 0.8s;
+}
+/* Light theme: the loading screen follows whichever theme the visitor uses */
+.theme-light .pl { --pl-bg: #FFFFFF; --pl-ink: #0B0B0C; --pl-sub: #6B6B6B; }
+/* Faint pixel grid, like graph paper */
+.pl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--pl-ink) 6%, transparent) 2px, transparent 2px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--pl-ink) 6%, transparent) 2px, transparent 2px);
+  background-size: 24px 24px;
 }
 .pl[data-phase="leaving"] { opacity: 0; visibility: hidden; pointer-events: none; }
-.pl-inner { container-type: inline-size; width: min(100% - 2.5rem, 72rem); }
+.pl-inner { position: relative; container-type: inline-size; width: min(100% - 2.5rem, 72rem); }
 .pl-name { --giant: clamp(4rem, 21vw, 12rem); margin: 0; font-weight: 700; }
-@supports (width: 1cqw) { .pl-name { --giant: min(calc(100cqw / 3.12), 40vh); } }
+@supports (width: 1cqw) { .pl-name { --giant: min(calc(100cqw / 3.0), 40vh); } }
 .pl-line { display: block; overflow: hidden; padding: 0.04em 0.05em 0.06em; margin: -0.04em -0.05em -0.06em; }
 .pl-line > span { display: block; transform: translateY(108%); }
-.pl[data-font="1"] .pl-line > span { animation: hero-rise 0.95s cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-delay: var(--d, 0ms); }
+.pl[data-font="1"] .pl-line > span { animation: hero-rise 0.95s steps(10, end) both; animation-delay: var(--d, 0ms); }
 .pl-first {
   font-size: max(calc(var(--giant) * 0.235), 1.75rem);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.02em;
   line-height: 1;
 }
-.pl-line-giant { margin-top: 0.5rem; }
+.pl-line-giant { margin-top: 0.75rem; }
 .pl-line > .pl-last { width: fit-content; }
 .pl-last {
   position: relative;
   font-size: var(--giant);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.82;
-  margin-left: -0.06em;
+  letter-spacing: 0;
+  line-height: 0.9;
   color: rgb(var(--accent-400));
 }
 .pl-outline {
   display: block;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.014em currentColor;
+  -webkit-text-stroke: 0.022em currentColor;
 }
+/* The solid name fills in from the left in chunky steps, not a smooth wipe */
 .pl-solid {
   position: absolute;
   inset: 0;
@@ -447,20 +466,20 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-top: 1.75rem;
-  font-size: 11px;
+  margin-top: 2rem;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.2em;
-  color: #A0A0A0;
+  letter-spacing: 0.12em;
+  color: var(--pl-sub);
 }
-.pl-rule { position: relative; flex: 1; height: 1px; overflow: hidden; background: rgba(255, 255, 255, 0.14); }
-.pl-rule > i {
-  position: absolute;
-  inset: 0;
-  background: rgb(var(--accent-400));
-  transform-origin: left center;
-  transform: scaleX(var(--pv, 0));
+/* Progress bar made of square blocks */
+.pl-blocks { display: flex; flex: 1; gap: 4px; }
+.pl-blocks > i {
+  flex: 1;
+  height: 14px;
+  background: color-mix(in srgb, var(--pl-ink) 12%, transparent);
 }
+.pl-blocks > i.on { background: rgb(var(--accent-400)); }
 .pl-pct { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   .pl-line > span { transform: none; }

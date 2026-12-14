@@ -85,7 +85,7 @@ export function PageHeader({ eyebrow, EyebrowIcon, title, subtitle, t, isDark, c
             {EyebrowIcon && <EyebrowIcon size={13} />} {eyebrow}
           </p>
         )}
-        <h1 className={`font-serif-read text-[3.5rem] font-normal leading-[0.9] tracking-[-0.035em] sm:text-[6rem] lg:text-[8.5rem] ${centered ? "text-balance" : ""}`}>{title}</h1>
+        <h1 className={`font-statement text-[3.5rem] leading-[0.95] sm:text-[6rem] lg:text-[8.5rem] ${centered ? "text-balance" : ""}`}>{title}</h1>
         {subtitle && <p className={`mt-6 max-w-xl text-balance text-lg leading-snug ${centered ? "mx-auto" : ""} ${t.textMuted}`}>{subtitle}</p>}
       </header>
       <div className={`mt-10 w-56 max-w-full sm:mt-14 ${centered ? "mx-auto" : ""}`}>
