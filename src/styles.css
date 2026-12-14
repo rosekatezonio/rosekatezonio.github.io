@@ -166,7 +166,7 @@ html, body {
   overflow-x: hidden;
   overflow-x: clip; /* clip (unlike hidden) keeps position: sticky working for the pinned projects */
   max-width: 100%;
-  background-color: #F7F7F7;
+  background-color: var(--page-bg);
 }
 
 html {
@@ -471,6 +471,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 .player-cd-sm::before { inset: -6px; }
 .player-cd-sm .cd-label { inset: 28%; border-width: 2px; }
 
+/* Statement font: use on any big line you want in this style (class "font-statement") */
+.font-statement { font-family: 'Fraunces', 'Newsreader', 'Iowan Old Style', Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.03em; text-wrap: balance; }
 .font-prose { font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.005em; text-wrap: pretty; }
 
 /* Hero name: one line, sized to the column */

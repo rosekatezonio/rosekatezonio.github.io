@@ -155,9 +155,9 @@ export function GithubActivity({ t, isDark }) {
       <Reveal>
         <div className="text-center">
           <SectionLabel side="OUTRO" no="008" name="Final Track" t={t} />
-          <h2 className="mt-6 font-display text-[2.4rem] font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+          <h2 className="mt-6 font-statement text-[2.6rem] leading-[1.02] sm:text-7xl lg:text-8xl">
             <span className={`block ${t.text}`}>The work doesn't</span>
-            <span className={`block hero-outline ${t.accent}`}>stop here.</span>
+            <span className={`block ${t.accent}`}>stop here.</span>
           </h2>
         </div>
 

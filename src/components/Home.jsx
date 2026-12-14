@@ -26,7 +26,7 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
           <Reveal key={`${exp.company}-${i}`} delay={i * 80}>
             <li className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-8">
               <div>
-                <p className={`font-display text-3xl font-bold leading-none tabular-nums sm:text-5xl ${current ? t.accent : t.text}`}>{no}</p>
+                <p className={`font-statement text-3xl leading-none tabular-nums sm:text-5xl ${current ? t.accent : t.text}`}>{no}</p>
                 <p className={`mt-3 hidden font-mono text-xs uppercase tracking-wider sm:block ${t.textFaint}`}>{date}</p>
               </div>
 
@@ -40,7 +40,7 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
                   {current && <EqMeter />}
                 </p>
                 <p className={`mb-2 font-mono text-xs uppercase tracking-wider sm:hidden ${t.textFaint}`}>{date}</p>
-                <h3 className={`font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl ${t.text}`}>{exp.position}</h3>
+                <h3 className={`font-statement text-2xl leading-tight sm:text-3xl ${t.text}`}>{exp.position}</h3>
 
                 <div className="mt-4 flex items-center gap-3">
                   {exp.logo && (
@@ -48,7 +48,7 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
                       <PortfolioImage imageKey={exp.logo} alt="" fallbackLabel={exp.company} className="h-full w-full object-contain" />
                     </span>
                   )}
-                  <ExperienceName exp={exp} t={t} className={`font-display text-lg font-semibold leading-snug sm:text-xl ${t.text}`} />
+                  <ExperienceName exp={exp} t={t} className={`font-statement text-xl leading-snug sm:text-2xl ${t.text}`} />
                 </div>
 
                 <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
@@ -104,11 +104,11 @@ export function HeroSection({ t, isDark, onContact, openResumes }) {
                 </h1>
                 <p className={`mt-6 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] ${t.accent}`}>A little about me</p>
                 <div className={`mt-4 max-w-md space-y-4 font-body text-[15px] leading-relaxed ${t.textMuted}`}>
-                  <p>
+                  <p className="copy-justify">
                     I believe every great solution starts with curiosity. Whether it&rsquo;s writing code, exploring how systems work, or solving
                     technical problems, I&rsquo;m always looking for opportunities to learn and create something meaningful.
                   </p>
-                  <p>
+                  <p className="copy-justify">
                     My journey in Computer Engineering has allowed me to explore software development, networking, IT support, and cybersecurity.
                     Each project and challenge gives me something new to learn and build upon.
                   </p>
@@ -116,7 +116,7 @@ export function HeroSection({ t, isDark, onContact, openResumes }) {
               </Reveal>
 
               <Reveal delay={240}>
-                <h2 className={`mt-8 font-prose text-[2.25rem] font-normal leading-[1.08] tracking-[-0.02em] sm:mt-10 sm:text-5xl lg:text-[3.25rem] ${t.text}`}>
+                <h2 className={`mt-8 font-statement text-[2.25rem] leading-[1.08] sm:mt-10 sm:text-5xl lg:text-[3.25rem] ${t.text}`}>
                   Growing through every line of code, every challenge, and every new idea.
                 </h2>
               </Reveal>
@@ -165,7 +165,7 @@ export function ContactBlock({ t, isDark, onContact, openResumes }) {
     <Reveal>
       <p className={`mb-8 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] sm:mb-10 sm:text-[11px] ${t.textMuted}`}>Side B / 002 <span className="mx-1.5">·</span> Reach me</p>
       <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
-        <h2 className={`font-prose text-[2.25rem] font-normal leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem] ${t.text}`}>
+        <h2 className={`font-statement text-[2.25rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem] ${t.text}`}>
           Let&rsquo;s build something<br className="hidden sm:block" /> people can rely on
         </h2>
         <p className={`font-prose max-w-md text-[1.0625rem] leading-[1.9] sm:text-lg lg:justify-self-end ${t.text}`}>
@@ -217,9 +217,9 @@ export function SkillsSection({ t, isDark, onOpenSkills }) {
         <div className="mb-12 text-center sm:mb-14">
           <Reveal>
             <SectionLabel side="SIDE A" no="003" name="The Soundboard" t={t} />
-            <h2 className="journey-title mt-6 whitespace-nowrap font-display font-bold uppercase leading-[0.95] tracking-tight">
+            <h2 className="journey-title mt-6 whitespace-nowrap font-statement leading-[1.02]">
               <span className={t.text}>What I work</span>{" "}
-              <span className={`hero-outline ${t.accent}`}>with.</span>
+              <span className={t.accent}>with.</span>
             </h2>
             <p className={`mx-auto mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed tracking-[0.18em] sm:text-sm ${t.textMuted}`}>
               A practical toolkit for building software and understanding IT systems.
@@ -380,7 +380,7 @@ function TourDates({ t }) {
                   <ExperienceName
                     exp={exp}
                     t={t}
-                    className={`font-display text-[1.5rem] font-bold uppercase leading-[1.04] tracking-tight sm:text-4xl lg:text-5xl ${t.text}`}
+                    className={`font-statement text-[1.6rem] leading-[1.08] sm:text-4xl lg:text-5xl ${t.text}`}
                   />
                 </h3>
                 <p className={`mt-3 flex items-center gap-2 font-mono text-xs uppercase tracking-widest ${t.textMuted}`}>
@@ -410,11 +410,11 @@ export function ExperienceSection({ t, isDark }) {
     <section id="experience" className="max-w-6xl mx-auto px-5 sm:px-8 py-24">
       <Reveal>
         <SectionLabel side="SIDE B" no="005" name="Tour History" t={t} />
-        <h2 className="tour-title mt-6 whitespace-nowrap font-display font-bold uppercase leading-[0.92] tracking-tight">
+        <h2 className="tour-title mt-6 whitespace-nowrap font-statement leading-[1]">
           <span className={t.text}>Tour history</span>
         </h2>
         <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <p className={`hero-outline font-display text-2xl font-bold uppercase leading-none tracking-tight sm:text-4xl ${t.accent}`}>
+          <p className={`font-statement text-2xl leading-none sm:text-4xl ${t.accent}`}>
             The journey so far.
           </p>
           <p className={`max-w-xs font-body text-sm leading-relaxed ${t.textMuted}`}>

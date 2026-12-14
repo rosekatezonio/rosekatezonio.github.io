@@ -51,7 +51,7 @@ function StepText({ item, index, active, activeTick, t, onOpenProject }) {
     <div aria-hidden={!active || undefined} className="min-w-0">
       <Ticks active={activeTick} t={t} />
       <p className={`mt-8 font-body text-base font-semibold ${t.text}`}>{item.title}</p>
-      <h3 className="mt-4 font-prose text-[2rem] font-normal leading-[1.1] tracking-[-0.02em] xl:text-[2.6rem]">
+      <h3 className="mt-4 font-statement text-[2rem] leading-[1.1] xl:text-[2.6rem]">
         <span className={t.text}>{tagline}</span>
       </h3>
 
