@@ -1,5 +1,5 @@
 :root { --accent-300: 182 255 46; --accent-400: 182 255 46; --accent-fill: 182 255 46; --on-accent: 11 11 12; --page-bg: #0B0B0C; }
-:root.theme-light { --accent-300: 52 122 0; --accent-400: 52 122 0; --accent-fill: 182 255 46; --on-accent: 11 11 12; --page-bg: #F3F2EE; }
+:root.theme-light { --accent-300: 52 122 0; --accent-400: 52 122 0; --accent-fill: 182 255 46; --on-accent: 11 11 12; --page-bg: #FFFFFF; }
 /* Light theme: lime is the highlight colour for fills; a deeper green keeps accent text readable */
 :root.theme-light .bg-accent-400 { background-color: rgb(var(--accent-fill)); }
 :root.theme-light .bg-accent-400\/20 { background-color: rgb(var(--accent-fill) / 0.45); }
@@ -65,6 +65,23 @@ section[id] { scroll-margin-top: 88px; }
 
 .marquee-track.marquee-reverse {
   animation-direction: reverse;
+}
+
+/* Logo-strip variant: spacing comes from item margins (not flex gap) so the -50% loop is seamless */
+.marquee-track.marquee-logos {
+  gap: 0;
+}
+
+.logo-img {
+  transition: transform 0.3s ease;
+}
+
+.logo-img-light {
+  mix-blend-mode: multiply; /* drops the white box on icons that have an opaque background */
+}
+
+.logo-item:hover .logo-img {
+  transform: scale(1.08);
 }
 
 .marquee-mask:hover .marquee-track,
@@ -147,6 +164,7 @@ html, body {
   font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   margin: 0;
   overflow-x: hidden;
+  overflow-x: clip; /* clip (unlike hidden) keeps position: sticky working for the pinned projects */
   max-width: 100%;
   background-color: #F7F7F7;
 }

@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { PortfolioImage, img } from "../images.jsx";
 import { Reveal, SectionHeading, SectionLabel, ViewMore, headline } from "./ui.jsx";
 import { ProjectShowcase } from "./ProjectShowcase.jsx";
+import { PinnedProjects, usePinnedEnabled } from "./PinnedProjects.jsx";
 import { PROFILE, TOOLKIT_GROUPS, slugOf, LABS, WEB_APPS, ALL_PROJECTS, EXPERIENCE, PATHWAY_ICONS, experienceYear, HOME_PROJECT_BY_TAB } from "../data.js";
 import { Wrench, Code2, Network, ArrowUpRight, ArrowRight, Briefcase } from "../icons.jsx";
 
@@ -185,16 +186,22 @@ function MarqueeSkill({ item, t, isDark, hidden = false }) {
   return (
     <li
       aria-hidden={hidden || undefined}
-      className={`flex shrink-0 items-center gap-2.5 rounded-xl border px-3.5 py-2.5 transition-colors hover:border-accent-400 ${t.border} ${isDark ? "bg-neutral-900/60" : "bg-white"} ${hidden ? "motion-reduce:hidden" : ""}`}
+      className={`logo-item group mr-12 flex shrink-0 items-center gap-3 sm:mr-20 ${hidden ? "motion-reduce:hidden" : ""}`}
     >
-      <span className={`flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md ${hasIcon ? (isDark ? "bg-white p-0.5" : "") : "bg-neutral-500/15"}`}>
+      <span className={`flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden ${hasIcon && isDark ? "rounded-md bg-white p-0.5" : ""}`}>
         {hasIcon ? (
-          <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} className="h-full w-full object-contain" />
+          <img
+            src={src}
+            alt=""
+            loading="lazy"
+            onError={() => setBroken(true)}
+            className={`logo-img h-full w-full object-contain ${isDark ? "" : "logo-img-light"}`}
+          />
         ) : (
-          <span className={`font-mono text-[9px] font-bold tracking-wider ${t.accent}`}>{item.abbr}</span>
+          <span className={`font-mono text-[10px] font-bold tracking-wider ${t.textMuted}`}>{item.abbr}</span>
         )}
       </span>
-      <span className={`whitespace-nowrap font-display text-sm font-semibold tracking-tight ${t.text}`}>{item.name}</span>
+      <span className={`logo-name whitespace-nowrap font-display text-base font-semibold tracking-tight transition-colors duration-300 group-hover:text-accent-400 ${t.textMuted}`}>{item.name}</span>
     </li>
   );
 }
@@ -227,7 +234,7 @@ export function SkillsSection({ t, isDark, onOpenSkills }) {
             maskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
           }}
         >
-          <ul className="marquee-track marquee-reverse py-1" style={{ animationDuration: `${MARQUEE_SKILLS.length * 3}s` }} aria-label="Skills">
+          <ul className="marquee-track marquee-logos marquee-reverse py-6" style={{ animationDuration: `${MARQUEE_SKILLS.length * 3}s` }} aria-label="Skills">
             {MARQUEE_SKILLS.map((item) => (
               <MarqueeSkill key={item.name} item={item} t={t} isDark={isDark} />
             ))}
@@ -248,36 +255,46 @@ export function SkillsSection({ t, isDark, onOpenSkills }) {
 }
 
 
-export function ProjectsSection({ t, isDark, projectTab, onSwitchTab, onOpenArchive, onOpenProject }) {
-  const isLabs = projectTab === "labs";
-  const item = (isLabs ? LABS : WEB_APPS).find((p) => p.title === HOME_PROJECT_BY_TAB[projectTab]);
+// Every project, in the order they appear in the data (software first, then networking & IT)
+const PIN_ITEMS = [...WEB_APPS, ...LABS].filter((p, i, arr) => arr.findIndex((q) => q.title === p.title) === i);
+const iconFor = (item) => (LABS.includes(item) ? Network : Code2);
+
+export function ProjectsSection({ t, isDark, onOpenArchive, onOpenProject }) {
+  const pinned = usePinnedEnabled();
+  if (pinned && PIN_ITEMS.length) {
+    return (
+      <PinnedProjects
+        t={t}
+        isDark={isDark}
+        items={PIN_ITEMS}
+        iconFor={iconFor}
+        onOpenProject={onOpenProject}
+        onOpenArchive={onOpenArchive}
+        archiveCount={ALL_PROJECTS.length}
+      />
+    );
+  }
+  // Phones, tablets, short windows and reduced motion: all projects stacked, no pinning
   return (
     <section id="labs" className="max-w-6xl mx-auto px-5 sm:px-8 py-24">
       <div className="mb-10 text-center sm:mb-14">
         <SectionLabel side="SIDE B" no="004" name="Tracklist" t={t} />
-        <h2 className="mt-6 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 font-display text-[2.1rem] font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
-          {[["webapps", "Software"], ["labs", "Networking & IT"]].map(([key, label], i) => (
-            <React.Fragment key={key}>
-              {i > 0 && <span aria-hidden="true" className={t.textFaint}>/</span>}
-              <button
-                type="button"
-                onClick={() => onSwitchTab(key)}
-                aria-pressed={projectTab === key}
-                className={`uppercase transition-opacity ${projectTab === key ? t.text : `hero-outline ${t.accent} opacity-70 hover:opacity-100`}`}
-              >
-                {label}
-              </button>
-            </React.Fragment>
-          ))}
+        <h2 className="mt-6 font-display text-[2.1rem] font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
+          <span className={t.text}>My</span>{" "}
+          <span className={`hero-outline ${t.accent}`}>projects.</span>
         </h2>
         <p className={`mx-auto mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed tracking-[0.18em] sm:text-sm ${t.textMuted}`}>
           A few things I've built. The full list lives in the project log.
         </p>
       </div>
 
-      <Reveal>
-        {item && <ProjectShowcase t={t} isDark={isDark} item={item} icon={isLabs ? Network : Code2} onOpenProject={onOpenProject} />}
-      </Reveal>
+      <div className="space-y-20 sm:space-y-28">
+        {PIN_ITEMS.map((item) => (
+          <Reveal key={item.title}>
+            <ProjectShowcase t={t} isDark={isDark} item={item} icon={iconFor(item)} onOpenProject={onOpenProject} />
+          </Reveal>
+        ))}
+      </div>
 
       <div className="mt-14 text-center">
         <ViewMore t={t} onClick={onOpenArchive}>View all my projects ({ALL_PROJECTS.length})</ViewMore>
