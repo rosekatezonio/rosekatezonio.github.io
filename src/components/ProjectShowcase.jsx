@@ -11,7 +11,7 @@ const TAGLINES = {
 
 const CORNERS = ["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"];
 
-export function ProjectShowcase({ t, isDark, item, icon: FallbackIcon, onOpenProject }) {
+export function ProjectShowcase({ t, isDark, item, icon: FallbackIcon, onOpenProject, compact = false }) {
   const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export function ProjectShowcase({ t, isDark, item, icon: FallbackIcon, onOpenPro
 
   return (
     <div>
-      <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1.08fr_1fr]">
+      <div className={`grid items-center gap-x-14 lg:grid-cols-[1.08fr_1fr] ${compact ? "gap-y-6" : "gap-y-8"}`}>
         <div key={`frame-${item.title}`} className="bento-swap-in">
           <div className="mb-3 flex items-baseline justify-between gap-4">
             <span className="font-body text-sm font-semibold text-accent-400">{item.title}</span>
@@ -73,11 +73,12 @@ export function ProjectShowcase({ t, isDark, item, icon: FallbackIcon, onOpenPro
         </div>
 
         <div key={`info-${item.title}`} className="bento-swap-in min-w-0">
-          <p className={`font-mono text-[11px] uppercase tracking-[0.2em] sm:text-xs ${t.textFaint}`}>{item.eyebrow}</p>
-          <h3 className="mt-4 font-serif-read font-normal text-[2rem] leading-[1.05] tracking-[-0.025em] sm:text-5xl">
+          {!compact && <p className={`font-mono text-[11px] uppercase tracking-[0.2em] sm:text-xs ${t.textFaint}`}>{item.eyebrow}</p>}
+          <h3 className={`mt-4 font-serif-read font-normal leading-[1.05] tracking-[-0.025em] ${compact ? "text-[1.6rem] sm:text-4xl" : "text-[2rem] sm:text-5xl"}`}>
             <span className={t.text}>{item.title}.</span> <span className={t.textFaint}>{tagline}</span>
           </h3>
 
+          {!compact && (
           <ul className="mt-6 space-y-3">
             {item.highlights.slice(0, 3).map((line) => (
               <li key={line} className={`flex items-start gap-3.5 font-body text-[15px] leading-relaxed sm:text-base ${t.text}`}>
@@ -86,9 +87,10 @@ export function ProjectShowcase({ t, isDark, item, icon: FallbackIcon, onOpenPro
               </li>
             ))}
           </ul>
+          )}
 
           <ul className={`mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs ${t.textMuted}`}>
-            {item.tags.map((tag) => (
+            {(compact ? item.tags.slice(0, 4) : item.tags).map((tag) => (
               <React.Fragment key={tag}>
                 <li>{tag}</li>
                 <li aria-hidden="true">·</li>
@@ -100,6 +102,7 @@ export function ProjectShowcase({ t, isDark, item, icon: FallbackIcon, onOpenPro
             </li>
           </ul>
 
+          {!compact && (
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <button
               type="button"
@@ -119,6 +122,7 @@ export function ProjectShowcase({ t, isDark, item, icon: FallbackIcon, onOpenPro
               </a>
             )}
           </div>
+          )}
         </div>
       </div>
 

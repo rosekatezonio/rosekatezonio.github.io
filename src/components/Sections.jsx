@@ -42,7 +42,7 @@ export function ActivityRow({ f, reverse, t, isDark }) {
           <MapPin size={15} /> {f.location}
         </p>
         <p style={{ hyphens: "auto", WebkitHyphens: "auto" }} lang="en" className={`font-body text-base leading-relaxed text-justify ${t.textMuted} mt-5 w-full`}>{f.description}</p>
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 sm:gap-x-8 mt-8">
+        <div className="hidden lg:flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 sm:gap-x-8 mt-8">
           {f.links.map((link) => (
             <ActivityLink key={link.label} link={link} t={t} isDark={isDark} />
           ))}

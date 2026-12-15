@@ -276,30 +276,31 @@ export function ProjectsSection({ t, isDark, onOpenArchive, onOpenProject }) {
       />
     );
   }
-  // Phones, tablets, short windows and reduced motion: all projects stacked, no pinning
+  // Phones, tablets, short windows and reduced motion: one featured project, then a button to the full list
+  const featured = PIN_ITEMS[0];
   return (
-    <section id="labs" className="max-w-6xl mx-auto px-5 sm:px-8 py-24">
-      <div className="mb-10 text-center sm:mb-14">
+    <section id="labs" className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div className="mb-8 text-center sm:mb-10">
         <SectionLabel side="SIDE B" no="004" name="Tracklist" t={t} />
-        <h2 className="mt-6 font-display text-[2.1rem] font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
+        <h2 className="tour-title mt-6 whitespace-nowrap font-statement leading-[1]">
           <span className={t.text}>My</span>{" "}
-          <span className={`hero-outline ${t.accent}`}>projects.</span>
+          <span className={t.accent}>projects.</span>
         </h2>
-        <p className={`mx-auto mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed tracking-[0.18em] sm:text-sm ${t.textMuted}`}>
-          A few things I've built. The full list lives in the project log.
-        </p>
       </div>
 
-      <div className="space-y-20 sm:space-y-28">
-        {PIN_ITEMS.map((item) => (
-          <Reveal key={item.title}>
-            <ProjectShowcase t={t} isDark={isDark} item={item} icon={iconFor(item)} onOpenProject={onOpenProject} />
-          </Reveal>
-        ))}
-      </div>
+      <Reveal>
+        <ProjectShowcase t={t} isDark={isDark} item={featured} icon={iconFor(featured)} onOpenProject={onOpenProject} compact />
+      </Reveal>
 
-      <div className="mt-14 text-center">
-        <ViewMore t={t} onClick={onOpenArchive}>View all my projects ({ALL_PROJECTS.length})</ViewMore>
+      <div className="mt-10 text-center">
+        <button
+          type="button"
+          onClick={onOpenArchive}
+          className={`group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] ${t.textMuted} hover:text-accent-400 transition-colors`}
+        >
+          View all my projects ({ALL_PROJECTS.length})
+          <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+        </button>
       </div>
     </section>
   );
