@@ -127,6 +127,47 @@ export const LABS = [
 
 export const WEB_APPS_LIST = [
   {
+    title: "WorkTrack",
+    eyebrow: "Work & OJT Hours Tracker · Mobile App",
+    meta: "Independent Project · Dec 2026",
+    category: "Mobile App",
+    status: "In Development",
+    description: [
+      "An offline-first mobile app for tracking work and OJT hours across several internships and jobs at once. Clock in, take breaks, and credit one real shift to ",
+      { hl: "one or more work profiles" },
+      ", then see your progress in a ",
+      { hl: "calendar" },
+      " and date-filtered ",
+      { hl: "productivity reports" },
+      ". Everything is stored on the device, so it works without an account or internet.",
+    ],
+    highlights: [
+      "Live clock-in, break and clock-out, plus manual attendance for shifts you forgot to log",
+      "Multiple work profiles, each with its own schedule, shift type, break rule and required-hours target",
+      "Monthly calendar combining attendance, journal entries, holidays and scheduled workdays",
+      "Reports with period comparison, work-hour trend and weekday pattern, exportable as CSV",
+      "Work journal, hour and milestone goals, and local shift reminders",
+      "Full JSON backup and validated restore",
+    ],
+    tags: ["Flutter", "Dart", "Riverpod", "GoRouter", "Drift", "SQLite"],
+    github: null,
+    demoUnavailable: true,
+    thumbnail: "worktrack",
+    gallery: ["worktrack", "worktrack-calendar-reports", "worktrack-focus"],
+    detail: {
+      role: "Solo project · design and development",
+      problem: "Students and workers who juggle an internship, a job and other commitments usually track hours in scattered notes or spreadsheets. Totals drift, overlapping shifts get counted twice, and nobody can see how close they are to a required-hours target.",
+      approach: "Keep tracking friction-free and local-first. Each attendance session is stored once and can be credited to several work profiles, so overall hours stay accurate while every profile still gets its own progress. A SQLite database on the device holds everything, so the core flow never needs an account or a connection.",
+      challenges: [
+        { title: "One shift, several jobs, no double counting", fix: "A session is stored once and linked to profiles through assignment records, so overall actual time counts it a single time while each profile receives its own credited hours." },
+        { title: "Every job has a different schedule", fix: "Each profile carries its own working days, day or overnight shift, paid or unpaid break default and daily target, and reminders and recovery suggestions follow the selected profile." },
+        { title: "Data that can evolve safely", fix: "Versioned schema migrations carry earlier single-profile data forward, and backups restore inside one transaction that rolls back if validation fails." },
+      ],
+      learned: "How to structure a larger Flutter app with providers, a typed local database and a calculation layer that is covered by tests, and how much of a simple-looking tracker is really careful handling of dates, overlaps and edge cases.",
+      next: "Finish polishing the app and release a stable version for testing.",
+    },
+  },
+  {
     title: "UGAT",
     eyebrow: "Persistent-Problem Intelligence · Hackathon",
     meta: "Hackathon · PLDT AI in 30 Hours · Nov 2026",
@@ -276,7 +317,7 @@ export const WEB_APPS_LIST = [
   },
 ];
 
-export const SOFTWARE_ORDER = ["UGAT", "Salo Sa Antipolo", "URSAC Simulation Academy", "KuryenteWatch"];
+export const SOFTWARE_ORDER = ["WorkTrack", "UGAT", "Salo Sa Antipolo", "URSAC Simulation Academy", "KuryenteWatch"];
 export const WEB_APPS = [...WEB_APPS_LIST].sort((a, b) => SOFTWARE_ORDER.indexOf(a.title) - SOFTWARE_ORDER.indexOf(b.title));
 
 export const yearOf = (p) => (p.meta && (p.meta.match(/(\d{4})/) || [])[1]) || "-";
