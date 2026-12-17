@@ -95,7 +95,7 @@ export const LABS = [
     ],
     tags: ["Python", "SQLite", "Ping Sweep", "Telegram/Discord Alerts"],
     github: "https://github.com/arkyxo/home-network-monitor",
-    thumbnail: "asset-b2fc0f05",
+    thumbnail: "cover-home-network-monitor",
     detail: {
       role: "Solo project",
       problem: "You can't see who's on your home network. A phone, a laptop, or a stranger can join silently and nobody would ever notice.",
@@ -190,7 +190,7 @@ export const WEB_APPS_LIST = [
     tags: ["React", "Vite", "Node.js", "Express", "Leaflet", "Telegram Bot API", "OpenRouter"],
     github: "https://github.com/arkyxo/UGAT",
     demoUnavailable: true,
-    thumbnail: "ugat",
+    thumbnail: "cover-ugat",
     detail: {
       role: "Team build · 30-hour hackathon · Top 10 finalist",
       problem: "Government systems measure whether each ticket is closed, but almost nothing measures whether the problem stayed closed. A street can flood four times a year with every ticket marked resolved and every metric green.",
@@ -230,7 +230,7 @@ export const WEB_APPS_LIST = [
     tags: ["HTML", "CSS", "JavaScript", "Python", "React", "Firebase", "Tailwind"],
     github: "https://github.com/EngrPrenz/Salo-sa-SD",
     privateDemo: true,
-    thumbnail: "asset-3e6b708c",
+    thumbnail: "cover-salo-sa-antipolo",
     detail: {
       role: "Team build · delivered to a real client",
       problem: "A real restaurant needed more than a demo POS. Orders had to sync across terminals instantly, and the math on every bill had to be correct every single time.",
@@ -264,7 +264,7 @@ export const WEB_APPS_LIST = [
     tags: ["Lua", "Roblox Studio", "Game Design"],
     github: null,
     view: "https://www.roblox.com/games/133137084199842/URSAC-Simulator-Academy",
-    thumbnail: "asset-9e429332",
+    thumbnail: "cover-ursac-simulator-academy",
     detail: {
       role: "Thesis project · published and maintained",
       problem: "Explaining a whole university journey is hard to do in a document. A game lets players live it instead.",
@@ -301,7 +301,7 @@ export const WEB_APPS_LIST = [
     tags: ["React", "Vite", "Node.js", "Express", "SQLite", "PWA", "Ollama"],
     github: "https://github.com/dioxaaa/Kuryente-Watch-AppBuilder-Hackaton",
     view: "https://dist-web-ddfpdfbm.devinapps.com",
-    thumbnail: "kuryentewatch",
+    thumbnail: "cover-kuryentewatch",
     detail: {
       role: "Team build · 24-hour hackathon sprint",
       problem: "Most households only learn what they spent on electricity when the bill arrives, too late to change anything. Reading the meter is a chore nobody keeps up with, so day-to-day usage stays invisible.",
@@ -423,6 +423,18 @@ export const ACTIVITIES = [AI30_ACTIVITY, CTIA_ACTIVITY, FEATURED_ACTIVITY];
 export const PATHWAY_ICONS = { internship: GraduationCap, work: Briefcase };
 
 export const EXPERIENCE = [
+  {
+    company: "Dream PC Build and IT Solution Inc.",
+    pathway: "internship",
+    position: "Software Developer Intern",
+    logo: "dream-pc-build-logo",
+    website: "https://dreampcbuild.com/",
+    employment: "Internship",
+    location: "Antipolo, Rizal",
+    period: "Dec 2026 - Present",
+    duration: "Dec 2026 - Present",
+    type: "Software Development · Internship",
+  },
   {
     company: "ATSOCA Learning & Consultancy OPC",
     pathway: "internship",
