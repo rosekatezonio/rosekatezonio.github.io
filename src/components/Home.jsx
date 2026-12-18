@@ -93,7 +93,7 @@ export function HeroSection({ t, isDark, onContact, openResumes }) {
           <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             {/* The rose grows in on the left */}
             <Reveal>
-              <PixelRose className="mx-auto w-[min(70%,17rem)] lg:w-full lg:max-w-[23rem]" />
+              <PixelRose key={isDark ? "dark" : "light"} isDark={isDark} className="mx-auto w-[min(70%,17rem)] lg:w-full lg:max-w-[23rem]" />
             </Reveal>
 
             {/* Intro + headline on the right */}

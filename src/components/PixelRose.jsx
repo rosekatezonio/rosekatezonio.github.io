@@ -1,15 +1,23 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 // rose-00.png ... rose-08.png: the growth animation, one frame per file
-const FRAMES = Object.entries(import.meta.glob("../assets/rose/*.png", { eager: true, import: "default" }))
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, url]) => url);
+const framesOf = (modules) =>
+  Object.entries(modules)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, url]) => url);
+
+const LIGHT_FRAMES = framesOf(import.meta.glob("../assets/rose/*.png", { eager: true, import: "default" }));
+// Dark mode only: the red-rose growth animation made for the black background
+const DARK_FRAMES = framesOf(import.meta.glob("../assets/rose-dark/*.png", { eager: true, import: "default" }));
+const SIZES = { light: [251, 333], dark: [252, 345] };
 
 const FRAME_MS = 500;
 const START_DELAY_MS = 500;
 
 /** Plays the pixel rose growing once, then holds the bloom. Click it to watch it grow again. */
-export function PixelRose({ className = "" }) {
+export function PixelRose({ className = "", isDark = false }) {
+  const FRAMES = isDark && DARK_FRAMES.length ? DARK_FRAMES : LIGHT_FRAMES;
+  const [w, h] = isDark && DARK_FRAMES.length ? SIZES.dark : SIZES.light;
   const last = FRAMES.length - 1;
   const [frame, setFrame] = useState(0);
   const timer = useRef(0);
@@ -39,7 +47,7 @@ export function PixelRose({ className = "" }) {
     if (reduce) setFrame(last);
     else play();
     return clear;
-  }, [play, last]);
+  }, [play, last, FRAMES]);
 
   if (!FRAMES.length) return null;
   return (
@@ -52,8 +60,8 @@ export function PixelRose({ className = "" }) {
       <img
         src={FRAMES[frame]}
         alt=""
-        width="251"
-        height="333"
+        width={w}
+        height={h}
         draggable="false"
         className="block h-auto w-full select-none [image-rendering:pixelated]"
       />
