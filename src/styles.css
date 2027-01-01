@@ -498,3 +498,24 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 .hero-cq { container-type: inline-size; }
 .hero-name-one { font-size: clamp(2.25rem, 11vw, 6rem); white-space: nowrap; }
 @supports (width: 1cqw) { .hero-name-one { font-size: calc(100cqw / 7.3); } }
+
+/* Project shelf: each project is a spine standing on a board */
+.shelf-serif { font-family: 'Young Serif', 'Fraunces', Georgia, serif; }
+.shelf-sans { font-family: 'Karla', 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
+.shelf-scroll { overflow-x: auto; }
+.shelf-track { position: relative; width: max-content; min-width: 100%; padding-top: 12px; }
+.shelf-row { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 5px; padding-bottom: 8px; }
+.shelf-slot { display: flex; flex-direction: column; align-items: center; width: 68px; }
+.shelf-spine {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: 100%; height: 340px; padding: 9px 0 14px;
+  box-shadow: inset 6px 0 rgba(255, 255, 255, 0.34), inset -5px 0 rgba(255, 255, 255, 0.16), 2px 0 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease;
+}
+.shelf-spine:hover, .shelf-spine:focus-visible { transform: translateY(-10px); }
+.shelf-thumb { width: 46px; height: 46px; flex-shrink: 0; overflow: hidden; background: #0B0B0C; }
+.shelf-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.shelf-title { flex: 1; min-height: 0; writing-mode: vertical-rl; white-space: nowrap; font-size: 16px; line-height: 68px; width: 68px; text-align: center; }
+.shelf-board { position: absolute; left: 0; right: 0; top: 352px; height: 16px; background: linear-gradient(#CCCCCC, #8A8A8A); }
+:root:not(.theme-light) .shelf-board { background: linear-gradient(#4A4A4A, #262626); }
+.shelf-label { margin-top: 22px; font-size: 11px; line-height: 1.3; text-align: center; white-space: nowrap; }

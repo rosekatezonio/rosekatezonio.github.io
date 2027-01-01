@@ -2,8 +2,7 @@ import { EqMeter, WaveDivider } from "./CDPlayer.jsx";
 import React, { useState } from "react";
 import { PortfolioImage, img } from "../images.jsx";
 import { Reveal, SectionHeading, SectionLabel, ViewMore, headline } from "./ui.jsx";
-import { ProjectShowcase } from "./ProjectShowcase.jsx";
-import { PinnedProjects, usePinnedEnabled } from "./PinnedProjects.jsx";
+import { ProjectShelf } from "./ProjectShelf.jsx";
 import { PixelRose } from "./PixelRose.jsx";
 import { PROFILE, TOOLKIT_GROUPS, slugOf, LABS, WEB_APPS, ALL_PROJECTS, EXPERIENCE, PATHWAY_ICONS, experienceYear, HOME_PROJECT_BY_TAB } from "../data.js";
 import { Wrench, Code2, Network, ArrowUpRight, ArrowRight, Briefcase } from "../icons.jsx";
@@ -258,52 +257,10 @@ export function SkillsSection({ t, isDark, onOpenSkills }) {
 
 
 // Every project, in the order they appear in the data (software first, then networking & IT)
-const PIN_ITEMS = [...WEB_APPS, ...LABS].filter((p, i, arr) => arr.findIndex((q) => q.title === p.title) === i);
-const iconFor = (item) => (LABS.includes(item) ? Network : Code2);
+const SHELF_ITEMS = [...WEB_APPS, ...LABS].filter((p, i, arr) => arr.findIndex((q) => q.title === p.title) === i);
 
-export function ProjectsSection({ t, isDark, onOpenArchive, onOpenProject }) {
-  const pinned = usePinnedEnabled();
-  if (pinned && PIN_ITEMS.length) {
-    return (
-      <PinnedProjects
-        t={t}
-        isDark={isDark}
-        items={PIN_ITEMS}
-        iconFor={iconFor}
-        onOpenProject={onOpenProject}
-        onOpenArchive={onOpenArchive}
-        archiveCount={ALL_PROJECTS.length}
-      />
-    );
-  }
-  // Phones, tablets, short windows and reduced motion: one featured project, then a button to the full list
-  const featured = PIN_ITEMS[0];
-  return (
-    <section id="labs" className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
-      <div className="mb-8 text-center sm:mb-10">
-        <SectionLabel side="SIDE B" no="004" name="Tracklist" t={t} />
-        <h2 className="tour-title mt-6 whitespace-nowrap font-statement leading-[1]">
-          <span className={t.text}>My</span>{" "}
-          <span className={t.accent}>projects.</span>
-        </h2>
-      </div>
-
-      <Reveal>
-        <ProjectShowcase t={t} isDark={isDark} item={featured} icon={iconFor(featured)} onOpenProject={onOpenProject} compact />
-      </Reveal>
-
-      <div className="mt-10 text-center">
-        <button
-          type="button"
-          onClick={onOpenArchive}
-          className={`group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] ${t.textMuted} hover:text-accent-400 transition-colors`}
-        >
-          View all my projects ({ALL_PROJECTS.length})
-          <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
-        </button>
-      </div>
-    </section>
-  );
+export function ProjectsSection({ t, isDark, onOpenProject }) {
+  return <ProjectShelf t={t} isDark={isDark} items={SHELF_ITEMS} onOpenProject={onOpenProject} />;
 }
 
 

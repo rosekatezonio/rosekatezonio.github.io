@@ -431,9 +431,9 @@ export function ProjectDetail({ t, isDark, project: p, onBack }) {
   return (
     <div className={`fixed inset-0 z-[60] overflow-y-auto no-scrollbar ${t.bg} ${t.text}`}>
       <div className="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
-        <a href="#archive" className={`inline-flex items-center gap-2 text-sm ${t.textMuted} hover:text-accent-400 transition-colors`}>
+        <button type="button" onClick={onBack} className={`inline-flex items-center gap-2 text-sm ${t.textMuted} hover:text-accent-400 transition-colors`}>
           <ArrowRight size={14} className="rotate-180" /> All projects
-        </a>
+        </button>
         <h1 className="font-statement text-4xl leading-[1.05] sm:text-6xl mt-10">{p.title}</h1>
         <p className={`mt-4 text-base sm:text-lg ${t.textMuted}`}>{taglineOf(p)}</p>
 

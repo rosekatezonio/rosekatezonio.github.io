@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useRemoteImages } from "./images.jsx";
 import { NAV_LINKS, PROFILE, theme, PROJECT_BY_SLUG, RESUME_URL, slugOf } from "./data.js";
 import { Sun, Moon, Menu, X } from "./icons.jsx";
@@ -11,7 +11,7 @@ import { ContactChooser } from "./components/ContactChooser.jsx";
 import { HeroSection, SkillsSection, ProjectsSection, ExperienceSection } from "./components/Home.jsx";
 import { GithubActivity, AlbumCredits } from "./components/Sections.jsx";
 import { CertificationSection, AboutMeSection, AffiliationSection, ActivitiesJourney, ExperienceHistory } from "./components/Panels.jsx";
-import { SkillsArchive, ProjectArchive, ProjectDetail } from "./components/Archives.jsx";
+import { SkillsArchive, ProjectDetail } from "./components/Archives.jsx";
 
 function AppInner() {
   const [isDark, setIsDark] = useState(getStoredDark);
@@ -63,27 +63,20 @@ function AppInner() {
     setMenuOpen(false);
   }, []);
 
-  const [archiveOpen, setArchiveOpen] = useState(false);
   const [projectSlug, setProjectSlug] = useState(null);
-  const [archiveInstant, setArchiveInstant] = useState(false);
-  const prevHash = useRef("");
   useEffect(() => {
     const sync = () => {
       const h = window.location.hash.slice(1);
-      setArchiveInstant(h === "archive" && !!PROJECT_BY_SLUG[prevHash.current]);
-      prevHash.current = h;
-      setArchiveOpen(h === "archive");
       setProjectSlug(PROJECT_BY_SLUG[h] ? h : null);
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
-  const openArchive = () => { window.location.hash = "archive"; };
-  const closeProject = useCallback(() => { window.location.hash = "archive"; }, []);
-  const closeArchive = useCallback(() => {
+  // Closing a project goes straight back to the main page, at the spot the visitor left it
+  const closeProject = useCallback(() => {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    setArchiveOpen(false);
+    setProjectSlug(null);
   }, []);
 
   const [panel, setPanel] = useState(null);
@@ -142,12 +135,12 @@ function AppInner() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen || archiveOpen || skillsOpen || projectSlug || panel || contactOpen ? "hidden" : "";
-  }, [menuOpen, archiveOpen, skillsOpen, projectSlug, panel, contactOpen]);
+    document.body.style.overflow = menuOpen || skillsOpen || projectSlug || panel || contactOpen ? "hidden" : "";
+  }, [menuOpen, skillsOpen, projectSlug, panel, contactOpen]);
 
   useEffect(() => {
-    setOverlayOpen(Boolean(archiveOpen || skillsOpen || projectSlug || panel));
-  }, [archiveOpen, skillsOpen, projectSlug, panel, setOverlayOpen]);
+    setOverlayOpen(Boolean(skillsOpen || projectSlug || panel));
+  }, [skillsOpen, projectSlug, panel, setOverlayOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
@@ -235,7 +228,6 @@ function AppInner() {
         onOpenProject={(title) => { window.location.hash = slugOf(title); }}
         projectTab={projectTab}
         onSwitchTab={switchProjectTab}
-        onOpenArchive={openArchive}
       />
       <ExperienceSection t={t} isDark={isDark} />
       <WaveDivider />
@@ -243,7 +235,6 @@ function AppInner() {
 
       <AlbumCredits t={t} isDark={isDark} onContact={openContact} openResumes={openResumes} />
 
-      {archiveOpen && <ProjectArchive t={t} isDark={isDark} onClose={closeArchive} instant={archiveInstant} />}
       {projectSlug && <ProjectDetail key={projectSlug} t={t} isDark={isDark} project={PROJECT_BY_SLUG[projectSlug]} onBack={closeProject} />}
       {panel === "activities" && <SectionPanel t={t} onClose={closePanel}><ActivitiesJourney t={t} isDark={isDark} /></SectionPanel>}
       {panel === "affiliation" && <SectionPanel t={t} onClose={closePanel}><AffiliationSection t={t} isDark={isDark} /></SectionPanel>}

@@ -127,25 +127,28 @@ export const LABS = [
 
 export const WEB_APPS_LIST = [
   {
-    title: "WorkTrack",
+    title: "Cadence",
     eyebrow: "Work & OJT Hours Tracker · Mobile App",
     meta: "Independent Project · Dec 2026",
     category: "Mobile App",
     status: "In Development",
     description: [
-      "An offline-first mobile app for tracking work and OJT hours across several internships and jobs at once. Clock in, take breaks, and credit one real shift to ",
+      "An offline-first mobile app for keeping your own record of work and OJT hours, made for interns, students, employees and freelancers, even with several jobs at once. Clock in, take breaks, and credit one real shift to ",
       { hl: "one or more work profiles" },
       ", then see your progress in a ",
       { hl: "calendar" },
       " and date-filtered ",
       { hl: "productivity reports" },
+      ", and export a printable ",
+      { hl: "daily time record (DTR)" },
       ". Everything is stored on the device, so it works without an account or internet.",
     ],
     highlights: [
       "Live clock-in, break and clock-out, plus manual attendance for shifts you forgot to log",
       "Multiple work profiles, each with its own schedule, shift type, break rule and required-hours target",
       "Monthly calendar combining attendance, journal entries, holidays and scheduled workdays",
-      "Reports with period comparison, work-hour trend and weekday pattern, exportable as CSV",
+      "Reports with period comparison, work-hour trend and weekday pattern, copyable as CSV",
+      "DTR export as a printable PDF with signature lines, or as CSV, plus CSV import with a preview and duplicate check",
       "Work journal, hour and milestone goals, and local shift reminders",
       "Full JSON backup and validated restore",
     ],
@@ -156,7 +159,7 @@ export const WEB_APPS_LIST = [
     gallery: ["worktrack", "worktrack-calendar-reports", "worktrack-focus"],
     detail: {
       role: "Solo project · design and development",
-      problem: "Students and workers who juggle an internship, a job and other commitments usually track hours in scattered notes or spreadsheets. Totals drift, overlapping shifts get counted twice, and nobody can see how close they are to a required-hours target.",
+      problem: "Students and workers who juggle an internship, a job and other commitments usually track hours in scattered notes or spreadsheets, then rebuild them by hand when a daily time record is due. Totals drift, overlapping shifts get counted twice, and nobody can see how close they are to a required-hours target.",
       approach: "Keep tracking friction-free and local-first. Each attendance session is stored once and can be credited to several work profiles, so overall hours stay accurate while every profile still gets its own progress. A SQLite database on the device holds everything, so the core flow never needs an account or a connection.",
       challenges: [
         { title: "One shift, several jobs, no double counting", fix: "A session is stored once and linked to profiles through assignment records, so overall actual time counts it a single time while each profile receives its own credited hours." },
@@ -317,7 +320,7 @@ export const WEB_APPS_LIST = [
   },
 ];
 
-export const SOFTWARE_ORDER = ["WorkTrack", "UGAT", "Salo Sa Antipolo", "URSAC Simulation Academy", "KuryenteWatch"];
+export const SOFTWARE_ORDER = ["Cadence", "UGAT", "Salo Sa Antipolo", "URSAC Simulation Academy", "KuryenteWatch"];
 export const WEB_APPS = [...WEB_APPS_LIST].sort((a, b) => SOFTWARE_ORDER.indexOf(a.title) - SOFTWARE_ORDER.indexOf(b.title));
 
 export const yearOf = (p) => (p.meta && (p.meta.match(/(\d{4})/) || [])[1]) || "-";
