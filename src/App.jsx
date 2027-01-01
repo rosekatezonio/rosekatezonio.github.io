@@ -190,7 +190,7 @@ function AppInner() {
           <button
             onClick={() => scrollToId("hero")}
             aria-label={`${PROFILE.fullName}, back to top`}
-            className={`font-display font-bold text-xl tracking-tight ${t.text} hover:text-accent-400 transition-colors`}
+            className={`font-statement text-xl tracking-tight ${t.text} hover:text-accent-400 transition-colors`}
           >
             {PROFILE.name}
           </button>

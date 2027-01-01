@@ -29,12 +29,12 @@ export function ProjectShelf({ t, isDark, items, onOpenProject }) {
 
   return (
     <section id="labs" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-      <h2 className={`shelf-serif text-[2.25rem] leading-tight sm:text-5xl ${t.text}`}>Side A: the collection</h2>
-      <p className={`shelf-sans mt-4 max-w-[36rem] text-base leading-7 ${t.text}`}>
+      <h2 className={`font-statement text-[2.25rem] leading-tight sm:text-5xl ${t.text}`}>Tracklist</h2>
+      <p className={`font-body mt-4 max-w-[36rem] text-base leading-7 ${t.text}`}>
         {NUMBER_WORDS[items.length] || items.length} projects, including hackathon builds and networking labs. Choose a spine to open its case.
       </p>
 
-      <div role="group" aria-label="Filter projects" className="shelf-sans mt-5 flex flex-wrap gap-x-4 gap-y-1">
+      <div role="group" aria-label="Filter projects" className="font-body mt-5 flex flex-wrap gap-x-4 gap-y-1">
         {TABS.map((name) => (
           <button
             key={name}
@@ -64,10 +64,10 @@ export function ProjectShelf({ t, isDark, items, onOpenProject }) {
                   <span className="shelf-thumb">
                     <PortfolioImage imageKey={thumbFor(item, isDark)} alt="" fallbackLabel={item.title} />
                   </span>
-                  <span className="shelf-title shelf-serif">{item.title}</span>
-                  <span className="shelf-sans text-[13px]">{yearOf(item)}</span>
+                  <span className="shelf-title font-statement">{item.title}</span>
+                  <span className="font-body text-[13px]">{yearOf(item)}</span>
                 </button>
-                <span aria-hidden="true" className={`shelf-sans shelf-label ${t.text}`}>{item.category === "Freelance" ? "Client" : item.category}</span>
+                <span aria-hidden="true" className={`font-body shelf-label ${t.text}`}>{item.category === "Freelance" ? "Client" : item.category}</span>
               </li>
             ))}
           </ul>
