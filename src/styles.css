@@ -1,3 +1,4 @@
+:root { --font-title: 'Young Serif', Georgia, serif; --font-text: 'Karla', 'Helvetica Neue', Arial, sans-serif; } /* the only two fonts on the site */
 :root { --accent-300: 182 255 46; --accent-400: 182 255 46; --accent-fill: 182 255 46; --on-accent: 11 11 12; --page-bg: #0B0B0C; }
 :root.theme-light { --accent-300: 52 122 0; --accent-400: 52 122 0; --accent-fill: 182 255 46; --on-accent: 11 11 12; --page-bg: #FFFFFF; }
 /* Light theme: lime is the highlight colour for fills; a deeper green keeps accent text readable */
@@ -7,10 +8,10 @@
 .theme-light .cd-range::-webkit-slider-thumb { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55); }
 .theme-light .cd-range::-moz-range-thumb { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55); }
 html { scroll-behavior: smooth; }
-.font-display { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
-.font-serif-read { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
-.font-body { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
-.font-mono { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
+.font-display { font-family: var(--font-text); }
+.font-serif-read { font-family: var(--font-title); font-synthesis: none; }
+.font-body { font-family: var(--font-text); }
+.font-mono { font-family: var(--font-text); }
 section[id] { scroll-margin-top: 88px; }
 .bg-grid {
   background-image:
@@ -133,7 +134,7 @@ section[id] { scroll-margin-top: 88px; }
 }
 
 .skill-chip {
-  font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-text);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -161,7 +162,7 @@ section[id] { scroll-margin-top: 88px; }
 }
 
 html, body {
-  font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-text);
   margin: 0;
   overflow-x: hidden;
   overflow-x: clip; /* clip (unlike hidden) keeps position: sticky working for the pinned projects */
@@ -245,7 +246,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
   .hero-name { font-size: clamp(1.25rem, 2.1vw, 2.25rem); }
 }
 .hero-handle {
-  font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--font-text);
   font-size: 0.5em;
   font-weight: 500;
   text-transform: none;
@@ -281,7 +282,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
  box-shadow:0 0 0 2px #26262a,0 30px 60px -20px rgba(0,0,0,.7);transition:box-shadow .4s}
 .cd-stage[data-playing=true] .cd-disc{animation-play-state:running;box-shadow:0 0 0 2px #26262a,0 0 50px -14px rgba(182,255,46,.22)}
 .cd-grooves{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.035) 3px 4px)}
-.cd-label{position:absolute;inset:32%;border-radius:50%;background:#b6ff2e;border:6px solid #0b0b0c;display:flex;align-items:center;justify-content:center;color:#0b0b0c;font:900 clamp(1.2rem,5vw,2rem)/1 'Archivo',sans-serif;letter-spacing:.04em}
+.cd-label{position:absolute;inset:32%;border-radius:50%;background:#b6ff2e;border:6px solid #0b0b0c;display:flex;align-items:center;justify-content:center;color:#0b0b0c;font:900 clamp(1.2rem,5vw,2rem)/1 var(--font-text);letter-spacing:.04em}
 .cd-hole{position:absolute;inset:44.5%;border-radius:50%;background:#0b0b0c;box-shadow:0 0 0 4px #d9d9d4}
 .cd-gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.22),transparent 35%,transparent 65%,rgba(255,255,255,.1))}
 .cd-burst{position:absolute;inset:0;border-radius:50%;border:3px solid #b6ff2e;animation:cd-burst .8s ease-out forwards;pointer-events:none}
@@ -348,7 +349,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 .cd-disc{display:block;will-change:transform}
 .cd-grooves,.cd-label,.cd-hole,.cd-gloss,.cd-burst,.cd-ring{display:block}
 .cd-ring{position:absolute;inset:-9px;border-radius:50%;pointer-events:none;background:conic-gradient(rgb(var(--accent-fill)) var(--prog,0deg),rgba(128,128,128,.22) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
-.cd-label>span{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:800 clamp(.5rem,1.9vw,.8rem)/1 'Archivo',sans-serif;letter-spacing:.08em;color:#0b0b0c}
+.cd-label>span{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:800 clamp(.5rem,1.9vw,.8rem)/1 var(--font-text);letter-spacing:.08em;color:#0b0b0c}
 .cd-stage.mini-cd{width:34px;margin:0;flex-shrink:0;cursor:default}
 .cd-stage.mini-cd .cd-disc{box-shadow:0 0 0 1px #26262a}
 .hero-line { display: block; overflow: hidden; padding: 0.04em 0.05em 0.06em; margin: -0.04em -0.05em -0.06em; }
@@ -407,9 +408,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
   justify-content: center;
   background: var(--pl-bg);
   color: var(--pl-ink);
-  font-family: 'Pixelify Sans', 'Courier New', monospace;
-  -webkit-font-smoothing: none;
-  text-rendering: optimizeSpeed;
+  font-family: var(--font-text);
   transition: opacity 0.6s steps(6, end) 0.2s, visibility 0s linear 0.8s;
 }
 /* Light theme: the loading screen follows whichever theme the visitor uses */
@@ -427,14 +426,14 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 }
 .pl[data-phase="leaving"] { opacity: 0; visibility: hidden; pointer-events: none; }
 .pl-inner { position: relative; container-type: inline-size; width: min(100% - 2.5rem, 72rem); }
-.pl-name { --giant: clamp(4rem, 21vw, 12rem); margin: 0; font-weight: 700; }
-@supports (width: 1cqw) { .pl-name { --giant: min(calc(100cqw / 3.0), 40vh); } }
+.pl-name { --giant: clamp(3.5rem, 19vw, 12rem); margin: 0; font-family: var(--font-title); font-weight: 400; font-synthesis: none; }
+@supports (width: 1cqw) { .pl-name { --giant: min(calc(100cqw / 3.9), 40vh); } }
 .pl-line { display: block; overflow: hidden; padding: 0.04em 0.05em 0.06em; margin: -0.04em -0.05em -0.06em; }
 .pl-line > span { display: block; transform: translateY(108%); }
 .pl[data-font="1"] .pl-line > span { animation: hero-rise 0.95s steps(10, end) both; animation-delay: var(--d, 0ms); }
 .pl-first {
   font-size: max(calc(var(--giant) * 0.235), 1.75rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -444,7 +443,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 .pl-last {
   position: relative;
   font-size: var(--giant);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0;
   line-height: 0.9;
@@ -490,9 +489,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 .player-cd-sm::before { inset: -6px; }
 .player-cd-sm .cd-label { inset: 28%; border-width: 2px; }
 
-/* Statement font: use on any big line you want in this style (class "font-statement") */
-.font-statement { font-family: 'Fraunces', 'Newsreader', 'Iowan Old Style', Georgia, serif; font-optical-sizing: auto; font-weight: 350; letter-spacing: -0.03em; text-wrap: balance; }
-.font-prose { font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-optical-sizing: auto; letter-spacing: -0.005em; text-wrap: pretty; }
+/* Title font: use on any big line (class "font-statement") */
+.font-statement { font-family: var(--font-title); font-weight: 400; font-synthesis: none; letter-spacing: -0.01em; text-wrap: balance; }
+.font-prose { font-family: var(--font-text); text-wrap: pretty; }
 
 /* Hero name: one line, sized to the column */
 .hero-cq { container-type: inline-size; }
@@ -500,8 +499,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, #panel-scroll::-webkit-scrollb
 @supports (width: 1cqw) { .hero-name-one { font-size: calc(100cqw / 7.3); } }
 
 /* Project shelf: each project is a spine standing on a board */
-.shelf-serif { font-family: 'Young Serif', 'Fraunces', Georgia, serif; }
-.shelf-sans { font-family: 'Karla', 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
 .shelf-scroll { overflow-x: auto; }
 .shelf-track { position: relative; width: max-content; min-width: 100%; padding-top: 12px; }
 .shelf-row { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 5px; padding-bottom: 8px; }

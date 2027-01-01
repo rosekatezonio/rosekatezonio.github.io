@@ -25,7 +25,7 @@ export function Preloader({ onReady, onDone }) {
     const reveal = () => alive && setFontOk(true);
     const timer = setTimeout(reveal, FONT_WAIT);
     const fonts = document.fonts;
-    (fonts && fonts.load ? fonts.load('700 1em "Pixelify Sans"') : Promise.resolve()).then(reveal, reveal);
+    (fonts && fonts.load ? fonts.load('400 1em "Young Serif"') : Promise.resolve()).then(reveal, reveal);
     return () => {
       alive = false;
       clearTimeout(timer);

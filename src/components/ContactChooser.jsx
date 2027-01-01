@@ -57,7 +57,7 @@ export function ContactChooser({ t, isDark, onClose }) {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className={`font-display text-lg font-bold ${t.text}`}>Contact me</h2>
+            <h2 className={`font-statement text-lg ${t.text}`}>Contact me</h2>
             <p className={`mt-1 font-body text-sm ${t.textMuted}`}>Choose where to open your email.</p>
           </div>
           <button

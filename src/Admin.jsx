@@ -64,7 +64,7 @@ function Notice({ title, children }) {
     <Shell>
       <a href="#" className="text-sm text-neutral-400 hover:text-accent-400 transition-colors">← Back to site</a>
       <div className="mt-10 max-w-md rounded-2xl border border-neutral-800 p-6">
-        <h1 className="font-display text-2xl font-bold">{title}</h1>
+        <h1 className="font-statement text-2xl">{title}</h1>
         <div className="mt-3 text-sm leading-relaxed text-neutral-400">{children}</div>
       </div>
     </Shell>
@@ -207,7 +207,7 @@ export default function Admin() {
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-6">
         <div>
           <a href="#" className="text-sm text-neutral-400 hover:text-accent-400 transition-colors">← Back to site</a>
-          <h1 className="mt-3 font-display text-3xl font-bold">Images</h1>
+          <h1 className="mt-3 font-statement text-3xl">Images</h1>
           <p className="mt-1 text-sm text-neutral-500">{slots.length} images · {slots.length - pending.length} on Cloudinary · signed in as {user.email}</p>
         </div>
         <button type="button" onClick={() => signOut(auth)} className={btnPlain}>Sign out</button>
@@ -225,7 +225,7 @@ export default function Admin() {
 
       <section className="mt-6 grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-neutral-800 p-5">
-          <h2 className="font-display text-lg font-bold">Migrate bundled images</h2>
+          <h2 className="font-statement text-lg">Migrate bundled images</h2>
           <p className="mt-1 text-sm text-neutral-400">
             {migration
               ? `Uploading ${migration.done + 1} of ${migration.total}: ${migration.key}`
@@ -238,7 +238,7 @@ export default function Admin() {
           </button>
         </div>
         <div className="rounded-2xl border border-neutral-800 p-5">
-          <h2 className="font-display text-lg font-bold">Add a new image</h2>
+          <h2 className="font-statement text-lg">Add a new image</h2>
           <p className="mt-1 text-sm text-neutral-400">Pick a key, upload, then use that key in App.jsx (e.g. thumbnail: "my-key").</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <input

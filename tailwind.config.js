@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Archivo", "Helvetica Neue", "Arial", "sans-serif"],
-        serif: ["Archivo", "Helvetica Neue", "Arial", "sans-serif"],
-        mono: ["Archivo", "Helvetica Neue", "Arial", "sans-serif"],
+        sans: ["Karla", "Helvetica Neue", "Arial", "sans-serif"],
+        serif: ["Young Serif", "Georgia", "serif"],
+        mono: ["Karla", "Helvetica Neue", "Arial", "sans-serif"],
       },
       colors: {
         black: "#0B0B0C",

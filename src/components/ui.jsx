@@ -37,7 +37,7 @@ export function SectionHeading({ eyebrow, title, subtitle, caption, icon: Icon, 
       <p className={`inline-flex items-center gap-2 font-mono text-xs tracking-widest ${t.accent} mb-3`}>
         {Icon && <Icon size={13} />} {eyebrow}
       </p>
-      <h2 className={`${headline} text-[3.25rem] sm:text-[5.5rem] lg:text-[8rem] ${t.text} mb-6`}>{title}</h2>
+      <h2 className={`${headline} text-[clamp(2.25rem,12vw,3.25rem)] sm:text-[5.5rem] lg:text-[8rem] ${t.text} mb-6`}>{title}</h2>
       {subtitle && <p className={`font-body text-sm sm:text-base ${t.textMuted} mx-auto`}>{subtitle}</p>}
       {caption && <p className={`font-mono text-xs ${t.textFaint} mt-3`}>{caption}</p>}
     </div>
@@ -85,7 +85,7 @@ export function PageHeader({ eyebrow, EyebrowIcon, title, subtitle, t, isDark, c
             {EyebrowIcon && <EyebrowIcon size={13} />} {eyebrow}
           </p>
         )}
-        <h1 className={`font-statement text-[3.5rem] leading-[0.95] sm:text-[6rem] lg:text-[8.5rem] ${centered ? "text-balance" : ""}`}>{title}</h1>
+        <h1 className={`font-statement text-[clamp(2.25rem,12vw,3.5rem)] leading-[0.95] sm:text-[6rem] lg:text-[8.5rem] ${centered ? "text-balance" : ""}`}>{title}</h1>
         {subtitle && <p className={`mt-6 max-w-xl text-balance text-lg leading-snug ${centered ? "mx-auto" : ""} ${t.textMuted}`}>{subtitle}</p>}
       </header>
       <div className={`mt-10 w-56 max-w-full sm:mt-14 ${centered ? "mx-auto" : ""}`}>

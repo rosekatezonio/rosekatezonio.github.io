@@ -144,7 +144,7 @@ export function HeroSection({ t, isDark, onContact, openResumes }) {
             ].map((item) => (
               <a key={item.id} href={`#${item.id}`} className="group relative block pr-5">
                 <ArrowUpRight size={14} className={`absolute right-0 top-1 ${t.textFaint} transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-400`} />
-                <p className={`font-display text-base sm:text-[28px] font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
+                <p className={`font-statement text-base sm:text-[28px] font-medium leading-tight tracking-tight ${t.text} transition-colors group-hover:text-accent-400`}>
                   {item.label}
                 </p>
               </a>
