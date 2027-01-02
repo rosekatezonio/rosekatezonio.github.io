@@ -86,18 +86,18 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
 
 export function HeroSection({ t, isDark }) {
   return (
-    <section id="hero" className="relative flex items-center pt-16 lg:min-h-[100svh] lg:pt-0">
-      <div className="mx-auto grid w-full max-w-5xl items-center gap-10 px-6 py-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
-        <div className="min-w-0">
+    <section id="hero" className="relative flex items-center pt-16 min-h-[100svh] lg:pt-0">
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-8 px-6 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
+        <div className="min-w-0 text-center lg:text-left">
           <h1 className={`font-body text-base font-semibold ${t.textMuted}`}>{PROFILE.fullName}</h1>
-          <h2 className={`mt-4 max-w-xl font-statement text-[2.25rem] leading-[1.12] sm:text-5xl ${t.text}`}>
+          <h2 className={`mx-auto mt-4 max-w-xl text-balance font-statement text-[2.25rem] leading-[1.12] sm:text-[2.75rem] lg:mx-0 lg:text-5xl ${t.text}`}>
             Growing through every line of code, every challenge, and every new idea.
           </h2>
-          <p className={`mt-6 max-w-md font-body text-base leading-relaxed ${t.textMuted}`}>
+          <p className={`mx-auto mt-6 max-w-md lg:mx-0 font-body text-base leading-relaxed ${t.textMuted}`}>
             I&rsquo;m a Computer Engineering student exploring software development, networking, IT support, and cybersecurity.
             I like figuring out how systems work and building things that are useful.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 font-body text-sm font-semibold">
+          <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-x-7 gap-y-4 font-body text-sm font-semibold">
             <a href="#labs" className="rounded-full bg-accent-400 px-6 py-3.5 text-onaccent transition-transform hover:-translate-y-0.5">
               View projects
             </a>
@@ -107,7 +107,7 @@ export function HeroSection({ t, isDark }) {
           </div>
         </div>
         <Reveal className="order-first lg:order-none">
-          <PixelRose key={isDark ? "dark" : "light"} isDark={isDark} className="w-36 lg:w-full" />
+          <PixelRose key={isDark ? "dark" : "light"} isDark={isDark} className="mx-auto w-40 sm:w-52 lg:w-full" />
         </Reveal>
       </div>
     </section>
