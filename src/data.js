@@ -436,7 +436,7 @@ export const EXPERIENCE = [
     location: "Antipolo, Rizal",
     period: "Dec 2026 - Present",
     duration: "Dec 2026 - Present",
-    type: "Software Development · Internship",
+    locationType: "On-site",
   },
   {
     company: "ATSOCA Learning & Consultancy OPC",
@@ -448,7 +448,7 @@ export const EXPERIENCE = [
     location: "Sta. Mesa",
     period: "Oct 2026 - Present",
     duration: "Oct 2026 - Present",
-    type: "Software & IT · Internship",
+    locationType: "Hybrid",
     description: [
       "Support internal databases, dashboards, forms, and automated workflows for the Tech Department.",
       "Assist with website and landing page updates and with data encoding and validation for daily operations.",
@@ -461,11 +461,11 @@ export const EXPERIENCE = [
     position: "Special Program for Employment of Students",
     logo: "asset-11af5d6e",
     website: "https://dole.gov.ph/special-program-for-the-employment-of-students-spes/",
-    employment: "May 2026",
-    location: "San Mateo, Rizal · On-site",
+    employment: "Assistant",
+    location: "San Mateo, Rizal",
     period: "",
     duration: "May 2026",
-    type: "Networking & IT · Government Program",
+    locationType: "On-site",
     description:
       "Provided IT support and hardware troubleshooting, and handled data entry and digital filing for the department, all while studying Computer Engineering full-time.",
   },

@@ -43,82 +43,35 @@ function ProjectLinks({ titles, t }) {
   ));
 }
 
-function ToolkitCategory({ group, open, onToggle, t, isDark }) {
-  const panelId = `toolkit-${group.num}`;
-  const toolProjects = new Set(group.items.flatMap((item) => projectsUsing(item.name).map((p) => p.title)));
-  const relatedOnly = (group.proof || []).filter((title) => !toolProjects.has(title));
-  const columns = "grid grid-cols-[2.25rem_minmax(0,1fr)_1.5rem] gap-x-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_2rem]";
+function ToolkitCategory({ group, t, isDark }) {
+  const usedIn = [...new Set([...group.items.flatMap((item) => projectsUsing(item.name).map((p) => p.title)), ...(group.proof || [])])];
   return (
-    <li className={`border-t last:border-b ${t.border}`}>
-      <h2>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={open}
-          aria-controls={panelId}
-          className={`group ${columns} w-full items-start py-6 text-left sm:py-8`}
-        >
-          <span className={`pt-1 font-mono text-xs tabular-nums sm:pt-2 ${t.accent}`}>{group.num}</span>
-          <span className="min-w-0">
-            <span className={`block font-statement text-2xl leading-tight transition-colors group-hover:text-accent-400 sm:text-4xl ${open ? t.accent : t.text}`}>
-              {group.title}
-            </span>
-            <span className={`mt-2 block font-mono text-xs uppercase leading-relaxed tracking-wider ${t.textMuted}`}>
-              {group.items.map((item) => item.name).join(" · ")}
-            </span>
-          </span>
-          <span aria-hidden="true" className={`text-right font-mono text-2xl leading-none transition-transform duration-300 group-hover:text-accent-400 motion-reduce:transition-none ${open ? "rotate-45 " + t.accent : t.textMuted}`}>+</span>
-        </button>
-      </h2>
-
-      <div
-        id={panelId}
-        role="region"
-        aria-label={group.title}
-        className="grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none"
-        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
-      >
-        <div className="overflow-hidden">
-          <div className={`${columns} pb-8 sm:pb-10`}>
-            <div className="col-start-2 min-w-0">
-              {group.blurb && <p className={`font-body text-sm ${t.textMuted}`}>{group.blurb}</p>}
-              {relatedOnly.length > 0 && (
-                <p className={`mt-3 font-mono text-[11px] uppercase tracking-widest ${t.textFaint}`}>
-                  {group.proofLabel || "Applied in"}: <ProjectLinks titles={relatedOnly} t={t} />
-                </p>
-              )}
-              <ul className="mt-5">
-                {group.items.map((item) => {
-                  const used = projectsUsing(item.name).map((p) => p.title);
-                  return (
-                    <li key={item.name} className={`flex flex-col gap-1 border-t py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-6 ${t.border}`}>
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        <ToolIcon item={item} isDark={isDark} />
-                        <span className="min-w-0">
-                          <span className={`font-body text-[15px] font-medium ${t.text}`}>{item.name}</span>
-                          {item.note && <span className={`block font-body text-xs ${t.textFaint}`}>{item.note}</span>}
-                        </span>
-                      </span>
-                      {used.length > 0 && (
-                        <span className={`font-mono text-[11px] uppercase tracking-widest ${t.textFaint}`}>
-                          Used in <ProjectLinks titles={used} t={t} />
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </div>
+    <li className={`grid gap-6 border-t py-8 sm:py-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12 ${t.border}`}>
+      <div>
+        <h2 className={`font-statement text-2xl leading-tight sm:text-3xl ${t.text}`}>{group.title}</h2>
+        {usedIn.length > 0 && (
+          <p className={`mt-3 font-body text-sm leading-relaxed ${t.textFaint}`}>
+            Used in <ProjectLinks titles={usedIn} t={t} />
+          </p>
+        )}
       </div>
+      <ul className="grid grid-cols-2 content-start gap-x-6 gap-y-4 sm:grid-cols-3">
+        {group.items.map((item) => (
+          <li key={item.name} className="flex min-w-0 items-center gap-2.5">
+            <ToolIcon item={item} isDark={isDark} />
+            <span className={`min-w-0 font-body text-[15px] ${t.text}`}>
+              {item.name}
+              {item.note && <span className={`block text-xs ${t.textFaint}`}>{item.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
     </li>
   );
 }
 
 export function SkillsArchive({ t, onClose, isDark }) {
   const [closing, requestClose] = useOverlayClose(onClose);
-  const [openIdx, setOpenIdx] = useState(() => (window.matchMedia("(min-width: 640px)").matches ? 0 : -1));
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && requestClose();
     window.addEventListener("keydown", onKey);
@@ -127,24 +80,17 @@ export function SkillsArchive({ t, onClose, isDark }) {
 
   return (
     <div className={`${closing ? "overlay-sink" : "overlay-rise"} fixed inset-0 z-[60] overflow-y-auto no-scrollbar ${t.bg} ${t.text}`}>
-      <div className="mx-auto max-w-7xl px-5 pb-24 pt-6 sm:px-10 sm:pt-10 lg:px-12">
+      <div className="mx-auto max-w-5xl px-5 pb-24 pt-6 sm:px-10 sm:pt-10">
         <BackButton t={t} onClick={requestClose} />
-        <PageHeader eyebrow="SIDE B / 002 — TECHNICAL CREDITS" title="Full Toolkit" subtitle="TOOLS, LANGUAGES & SYSTEMS IN THE ROTATION." t={t} isDark={isDark} />
-
-        <ol className="mt-12 sm:mt-14">
-          {SKILL_GROUPS.map((group, gi) => (
-            <ToolkitCategory
-              key={group.title}
-              group={group}
-              open={openIdx === gi}
-              onToggle={() => setOpenIdx(openIdx === gi ? -1 : gi)}
-              t={t}
-              isDark={isDark}
-            />
+        <header className="mb-10 mt-10 sm:mb-14 sm:mt-14">
+          <h1 className={`font-statement text-4xl sm:text-6xl ${t.text}`}>Full toolkit</h1>
+          <p className={`mt-3 font-body text-base ${t.textMuted}`}>Tools, languages and systems I&rsquo;ve worked with.</p>
+        </header>
+        <ol>
+          {SKILL_GROUPS.map((group) => (
+            <ToolkitCategory key={group.title} group={group} t={t} isDark={isDark} />
           ))}
         </ol>
-
-        <p className={`mt-10 font-mono text-[11px] uppercase tracking-widest ${t.textFaint}`}>End of side B — Technical inventory</p>
       </div>
     </div>
   );
