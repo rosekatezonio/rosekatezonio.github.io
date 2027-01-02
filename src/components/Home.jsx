@@ -19,7 +19,7 @@ export function ExperienceTimeline({ t, isDark, className = "max-w-4xl" }) {
         const facts = [
           { label: "Location", value: exp.location },
           { label: "Employment", value: exp.employment && exp.employment !== date ? exp.employment : "" },
-          { label: "Category", value: exp.type },
+          { label: "Location type", value: exp.locationType },
         ].filter((f) => f.value);
         return (
           <Reveal key={`${exp.company}-${i}`} delay={i * 80}>
@@ -223,36 +223,8 @@ export function ProjectsSection({ t, isDark, onOpenProject }) {
 
 
 function ExperienceName({ exp, t, className }) {
-  const [drawn, setDrawn] = useState(false);
   const nameClass = className || `font-serif-read font-normal text-[1.75rem] sm:text-4xl leading-[1.05] tracking-[-0.025em] ${t.text}`;
-  if (!exp.website) return <span className={nameClass}>{exp.company}</span>;
-
-  const onClick = (e) => {
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    setDrawn(true);
-    setTimeout(() => window.open(exp.website, "_blank", "noopener,noreferrer"), 450);
-    setTimeout(() => setDrawn(false), 1100);
-  };
-
-  return (
-    <a
-      href={exp.website}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={onClick}
-      className={`relative inline-block min-w-0 ${nameClass} transition-colors hover:text-accent-400`}
-    >
-      {exp.company}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute -bottom-1 left-0 h-[3px] w-full bg-current transition-transform duration-500 ease-out ${
-          drawn ? "origin-left scale-x-100" : "origin-right scale-x-0"
-        }`}
-      />
-    </a>
-  );
+  return <span className={nameClass}>{exp.company}</span>;
 }
 
 function TourDates({ t }) {
@@ -284,7 +256,7 @@ function TourDates({ t }) {
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-widest">{status}</p>
               </div>
 
-              <p className={`hidden pt-1 font-mono text-xs tabular-nums transition-colors group-hover:text-accent-400 sm:block ${current ? t.accent : t.textFaint}`}>{no}</p>
+              <p className={`hidden pt-1 font-mono text-xs tabular-nums sm:block ${current ? t.accent : t.textFaint}`}>{no}</p>
 
               <div className="hidden sm:block">
                 <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest">{status}</p>
