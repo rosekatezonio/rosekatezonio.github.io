@@ -94,7 +94,7 @@ export const LABS = [
       "SQLite history of uptime, ping, packet loss, and jitter per device",
     ],
     tags: ["Python", "SQLite", "Ping Sweep", "Telegram/Discord Alerts"],
-    github: "https://github.com/arkyxo/home-network-monitor",
+    github: null,
     thumbnail: "cover-home-network-monitor",
     detail: {
       role: "Solo project",
@@ -121,7 +121,7 @@ export const LABS = [
     highlights: ["VLANs", "Routing and switching", "Access control lists (ACLs)", "DHCP and NAT"],
     tags: ["VLANs", "Routing", "Switching", "ACLs", "DHCP", "NAT"],
     thumbnail: "networking-labs",
-    github: "https://github.com/arkyxo/Networking-Labs",
+    github: null,
   },
 ];
 
@@ -154,7 +154,7 @@ export const WEB_APPS_LIST = [
     ],
     tags: ["Flutter", "Dart", "Riverpod", "GoRouter", "Drift", "SQLite"],
     github: null,
-    demoUnavailable: true,
+    view: "https://worktrack-website-jet.vercel.app/",
     thumbnail: "worktrack",
     gallery: ["worktrack", "worktrack-calendar-reports", "worktrack-focus"],
     detail: {
@@ -191,7 +191,7 @@ export const WEB_APPS_LIST = [
       "Telegram intake with priority tagging, camera-only photo evidence and an emergency desk",
     ],
     tags: ["React", "Vite", "Node.js", "Express", "Leaflet", "Telegram Bot API", "OpenRouter"],
-    github: "https://github.com/arkyxo/UGAT",
+    github: null,
     demoUnavailable: true,
     thumbnail: "cover-ugat",
     detail: {
@@ -231,7 +231,7 @@ export const WEB_APPS_LIST = [
       "Delivered with technical documentation, client training, and a formal handover for production use",
     ],
     tags: ["HTML", "CSS", "JavaScript", "Python", "React", "Firebase", "Tailwind"],
-    github: "https://github.com/EngrPrenz/Salo-sa-SD",
+    github: null,
     privateDemo: true,
     thumbnail: "cover-salo-sa-antipolo",
     detail: {
@@ -302,7 +302,7 @@ export const WEB_APPS_LIST = [
       "Installable PWA that works without internet",
     ],
     tags: ["React", "Vite", "Node.js", "Express", "SQLite", "PWA", "Ollama"],
-    github: "https://github.com/dioxaaa/Kuryente-Watch-AppBuilder-Hackaton",
+    github: null,
     view: "https://dist-web-ddfpdfbm.devinapps.com",
     thumbnail: "cover-kuryentewatch",
     detail: {
@@ -384,7 +384,6 @@ export const FEATURED_ACTIVITY = {
   inset: "appbuilders-hackathon-stage",
   links: [
     { label: "Read my LinkedIn post", short: "LinkedIn post", url: HACKATHON_LINKEDIN },
-    { label: "See the project on GitHub", short: "GitHub repo", url: KURYENTE_GITHUB },
     { label: "See the project page", short: "Project page", page: "#kuryentewatch" },
   ],
 };
